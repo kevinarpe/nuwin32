@@ -1,0 +1,30 @@
+When CreateWindowExW() is called for the main window,
+the WindowProc *immediately* received messages before returning from CreateWindowExW().
+
+Order of initial WindowProc messages:
+36/WM_GETMINMAXINFO
+129/WM_NCCREATE (non-client/border create)
+131/WM_NCCALCSIZE
+44/WM_MEASUREITEM
+1/WM_CREATE
+Call SetPosition(hWnd, ...):
+70/WM_WINDOWPOSCHANGING
+36/WM_GETMINMAXINFO
+131/WM_NCCALCSIZE
+71/WM_WINDOWPOSCHANGED
+3/WM_MOVE
+5/WM_SIZE
+528/WM_PARENTNOTIFY
+win->hStaticDesc = CreateWindowExW(..., WC_STATICW, ...):
+win->hListView = CreateWindowExW(..., WC_LISTVIEW, ...):
+85/WM_NOTIFYFORMAT
+528/WM_PARENTNOTIFY
+78/WM_NOTIFY
+78/WM_NOTIFY
+win->hStaticTip = CreateWindowExW(..., WC_STATICW, ...):
+528/WM_PARENTNOTIFY
+win->hButtonOk = CreateWindowExW(..., WC_BUTTONW, ...):
+528/WM_PARENTNOTIFY
+win->hButtonCancel = CreateWindowExW(..., WC_BUTTONW, ...):
+528/WM_PARENTNOTIFY
+

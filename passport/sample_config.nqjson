@@ -1,0 +1,48 @@
+
+# This is a comment.  Whitespace and empty lines are ignored.
+// This is also a comment.
+
+# This is a sample config for win32/passport.
+# GitHub: https://github.com/kevinarpe/win32/tree/master/passport
+
+# Shortcut key format: [L/RCtrl+][L/RShift+][L/RAlt+]<win32-virtual-key-code>
+#
+# ... where [LCtrl+] and [RCtrl+] are optional left/right Control key indicators,
+#     e.g., LCtrl+0x50 for LCtrl+P or RCtrl+0x50 for RCtrl+P
+#
+# ... where [LShift+] and [RShift+] are optional left/right Shift key indicators,
+#     e.g., LShift+0x50 for LShift+P or RShift+0x50 for RShift+P
+#
+# ... where [LAlt+] and [RAlt+] are optional left/right Alt key indicators,
+#     e.g., LAlt+0x50 for LAlt+P or RAlt+0x50 for RAlt+P
+#
+# ... where L/RCtrl, L/RShift, L/RAlt modifiers may be combined and order is not important,
+#     e.g., LCtrl+LShift+LAlt+P or LShift+LCtrl+LAlt+P or LShift+LAlt+LCtrl+P
+#
+# ... where <virtual-key-code> is hexidecimal code (with 0x prefix) for Win32 virtual-key code,
+#     e.g., 0x50 for P
+#     Read more here: https://docs.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes
+
+{
+    # One or more shortcut keys
+    "shortcut_keys": [ "Ctrl+Shift+Alt+P", "Ctrl+Shift+Alt+Q", ],
+
+    "entries": [
+        {
+            "username": "username",
+            "password": "password",
+            "comment":  "comment",
+        },
+        {
+            "username": "username2",
+            "password": "password2",
+            "comment":  "comment2",
+        },
+        {
+            "username": "username3",
+            "password": "password3",
+            "comment":  "comment3",
+        },
+    ]
+}
+

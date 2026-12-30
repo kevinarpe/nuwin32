@@ -1,0 +1,290 @@
+# To use this Bash shell script library, please import like this:
+# COMMON_DIR_PATH='../common'
+# source "$(dirname "$0")/$COMMON_DIR_PATH/bashlib"
+
+# Exit immediately if a command exits with a non-zero status.
+set -e
+# Treat unset variables as an error when substituting.
+set -u
+# The return value of a pipeline is the status of
+# the last command to exit with a non-zero status,
+# or zero if no command exited with a non-zero status
+set -o pipefail
+# Print commands and their arguments as they are executed.
+# set -x
+
+BASHLIB_TRUE=0
+BASHLIB_FALSE=1
+
+BASHLIB_ARG_HELP='-h'
+BASHLIB_ARG_HELP2='--help'
+BASHLIB_ARG_CLEAN='--clean'
+BASHLIB_ARG_RELEASE='--release'
+BASHLIB_ARG_COMMON='--common'
+
+BASHLIB_GCC_ARG_WIN32_GUI_APP='-Wl,-subsystem,windows'
+BASHLIB_GCC_ARG_WIN32_CONSOLE_APP='-mconsole'
+
+__BASHLIB_GCC='x86_64-w64-mingw32-gcc'
+# Ex: "Linux" or "MINGW64_NT-10.0-19042"
+__BASHLIB_UNAME_KERNEL="$(uname --kernel-name)"
+
+case "$__BASHLIB_UNAME_KERNEL" in
+    Linux*) __BASHLIB_STRIP='x86_64-w64-mingw32-strip' ;;
+    MINGW*) __BASHLIB_STRIP='strip' ;;
+    *     ) printf -- 'Internal error: Unknown kernel name: [%s]\n' "$__BASHLIB_UNAME_KERNEL"; exit 1 ;;
+esac
+
+__bashlib_is_linux()
+{
+    local uname
+    uname="$(uname)"
+    [ "Linux" = "$uname" ]
+}
+
+__bashlib_echo_exit_status()
+{
+    local exit_status
+
+    local unused_output
+    unused_output="$("$@" 2>&1)"
+
+    exit_status=$?
+    printf -- '%d' $exit_status
+}
+
+BASHLIB_IS_LINUX="$(__bashlib_echo_exit_status __bashlib_is_linux)"
+
+bashlib_logf()
+{
+    # Ex: '2022-03-13 21:57:16.452 +08:00'
+    local timestamp="$(date '+%Y-%m-%d %H:%M:%S.%3N %:z')"
+
+    printf -- '\n%s: %s: ' "$timestamp" "$0"
+    printf -- "$@"
+    printf -- '\n'
+}
+
+bashlib_log_cmd()
+{
+    bashlib_logf '$ %s' "$*"
+}
+
+bashlib_log_and_run_cmd()
+{
+    bashlib_log_cmd "$@"
+    "$@"
+}
+
+bashlib_log_and_run_strip_cmd()
+{
+    bashlib_log_and_run_cmd \
+        "$__BASHLIB_STRIP" "$@"
+}
+
+bashlib_log_and_run_gcc_cmd()
+{
+    # Ex: $BASHLIB_TRUE or $BASHLIB_FALSE
+    local is_release="$1" ; shift
+
+    if [ $BASHLIB_TRUE != $is_release ] && [ $BASHLIB_FALSE != $is_release ]
+    then
+        bashlib_logf "Internal error: bashlib_log_and_run_gcc_cmd(): is_release has value [%s] but must be %d or %d" \
+                     "$is_release" $BASHLIB_TRUE $BASHLIB_FALSE
+        exit 1
+    fi
+
+    local arg_arr=()
+    if [ $BASHLIB_TRUE = $BASHLIB_IS_LINUX ]
+    then
+        # Normally, 'winegcc' defines this auto-magically.
+        arg_arr+=(-D__WINE__)
+    fi
+
+    if [ $BASHLIB_TRUE = $is_release ]
+    then
+        # Max optimization
+        arg_arr+=(-O3 -DNDEBUG)
+    else
+        # Optimization disabled and max debug into
+#        arg_arr+=(-O0 -g3 -ggdb3)
+        arg_arr+=(-O0 -gdwarf-4 -g2)
+    fi
+
+    # Ref: https://stackoverflow.com/a/62488988/257299
+    bashlib_log_and_run_cmd \
+        "$__BASHLIB_GCC" \
+            "${arg_arr[@]}" \
+            -Wall -Wextra -Wshadow \
+            -Werror \
+            -municode \
+            "$@"
+}
+
+bashlib_if_inputs_newer_than_output()
+{
+    local output_file_path="$1" ; shift
+    # Remaining args: input_file_paths: "$@"
+    while [ 0 != $# ]
+    do
+        local input_file_path="$1" ; shift
+        if [ -f "$input_file_path" ] \
+        && [ "$input_file_path" -nt "$output_file_path" ] 
+        then
+            return $BASHLIB_TRUE
+        fi
+    done
+    return $BASHLIB_FALSE
+}
+
+__bashlib_echo_dependencies()
+{
+    # Ex: 'error_exit.c'
+    local input_file_path="$1"; shift
+
+    # Remaining args stored in "$@"
+
+    # About GCC arg '-MM': Ref: https://stackoverflow.com/a/30149642/257299
+    # Ex: "win32_wstr_split.o: win32_wstr_split.c win32_wstr_split.h \\ win32_wstr_arr.h win32_wstr.h win32.h win32_assert.h"
+    # ->  "win32_wstr_split.c win32_wstr_split.h  win32_wstr_arr.h win32_wstr.h win32.h win32_assert.h"
+    "$__BASHLIB_GCC" "$@" -MM "$input_file_path" | perl -p -e 's/\\\n$//; s/^.*\.o: .*\.c //g'
+}
+
+__bashlib_is_recompile_reqd()
+{
+    # Ex: 'error_exit.c'
+    local input_file_path="$1"; shift
+
+    # Ex: 'error_exit.o'
+    local output_file_path="$1"; shift
+
+    # Remaining args stored in "$@"
+
+    bashlib_log_cmd \
+        "$__BASHLIB_GCC" "$@" -MM "$input_file_path"
+
+    # About GCC arg '-MM': Ref: https://stackoverflow.com/a/30149642/257299
+    # Ex: "win32_wstr_split.o: win32_wstr_split.c win32_wstr_split.h \\ win32_wstr_arr.h win32_wstr.h win32.h win32_assert.h"
+    # ->  "win32_wstr_split.c win32_wstr_split.h  win32_wstr_arr.h win32_wstr.h win32.h win32_assert.h"
+    local mm
+    mm="$("$__BASHLIB_GCC" "$@" -MM "$input_file_path" | perl -p -e 's/\\\n$//; s/^.*\.o: //g')"
+
+    local dep_file_path
+    for dep_file_path in $mm
+    do
+        # $ help test -> "FILE1 -nt FILE2: True if file1 is newer than file2 (according to modification date)."
+        if [ "$dep_file_path" -nt "$output_file_path" ]
+        then
+            return $BASHLIB_TRUE
+        fi
+    done
+
+    return $BASHLIB_FALSE
+}
+
+bashlib_log_and_run_gcc_cmd_if_necessary()
+{
+    # Ex: $BASHLIB_TRUE or $BASHLIB_FALSE
+    local is_release="$1" ; shift
+
+    # Ex: 'error_exit.c'
+    local input_file_path="$1"; shift
+
+    # Ex: 'error_exit.o'
+    local output_file_path="$1"; shift
+
+    # Remaining args stored in "$@"
+
+    if __bashlib_is_recompile_reqd "$input_file_path" "$output_file_path" "$@"
+    then
+        bashlib_log_and_run_gcc_cmd \
+            "$is_release" -c -o "$output_file_path" "$input_file_path" "$@"
+    else
+        bashlib_logf '%s: Input file not updated: Do not re-compile' "$input_file_path"
+    fi
+}
+
+# This function will:
+# (1) Copy file 'win32_dyn_arr.h.template' to "${output_base_filename}.h"
+# (2) Copy file 'win32_dyn_arr.c.template' to "${output_base_filename}.c"
+# (3) Run various Perl regex to update the new code.
+bashlib_gen_dyn_arr()
+{
+    # Relative or absolute dir path to template source files
+    # Ex: "./" or "../common"
+    local common_dir_path;
+    common_dir_path="$1" ; shift
+
+    # Ex: "struct Win32WStr"
+    local full_type;
+    full_type="$1" ; shift
+
+    # Ex: "Win32WStr"
+    local type_name
+    type_name="$1" ; shift
+
+    # Ex: "WIN32_WSTR"
+    local upper_type
+    upper_type="$1" ; shift
+
+    # Ex: "win32_wstr.h"
+    local include_type
+    include_type="$1" ; shift
+
+    # Ex: "win32_wstr_arr"
+    local output_base_filename
+    output_base_filename="$1" ; shift
+
+    # Ex: "Win32WStrFreeData"
+    local free_func_type
+    free_func_type="$1" ; shift
+
+    local h_template="$common_dir_path/win32_dyn_arr.h.template"
+    local c_template="$common_dir_path/win32_dyn_arr.c.template"
+
+    if bashlib_if_inputs_newer_than_output "${output_base_filename}.h" "$h_template"
+    then
+        bashlib_log_and_run_cmd \
+            /usr/bin/cp --verbose "$h_template" "${output_base_filename}.h"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${full\(type\)}/'"$full_type"'/g' "${output_base_filename}.h"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${name\(type\)}/'"$type_name"'/g' "${output_base_filename}.h"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${upper\(type\)}/'"$upper_type"'/g' "${output_base_filename}.h"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${include\(type\)}/'"$include_type"'/g' "${output_base_filename}.h"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${free_func\(type\)}/'"$free_func_type"'/g' "${output_base_filename}.h"
+    fi
+
+    if bashlib_if_inputs_newer_than_output "${output_base_filename}.c" "$c_template"
+    then
+        bashlib_log_and_run_cmd \
+            /usr/bin/cp --verbose "$c_template" "${output_base_filename}.c"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${full\(type\)}/'"$full_type"'/g' "${output_base_filename}.c"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${name\(type\)}/'"$type_name"'/g' "${output_base_filename}.c"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${upper\(type\)}/'"$upper_type"'/g' "${output_base_filename}.c"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${include\(type\)}/'"$include_type"'/g' "${output_base_filename}.c"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${include\(arr\(type\)\)}/'"${output_base_filename}.h"'/g' "${output_base_filename}.c"
+
+        bashlib_log_and_run_cmd \
+            /usr/bin/perl -p -i -e 's/\${free_func\(type\)}/'"$free_func_type"'/g' "${output_base_filename}.c"
+    fi
+}
+
