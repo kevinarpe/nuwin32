@@ -157,6 +157,15 @@ struct LayoutConfig
     struct Win32WStr labelTipWStr;
 };
 
+struct MenuBar
+{
+    HMENU hMenuBar;
+    HMENU hFileMenu;
+    HMENU hEditMenu;
+    HMENU hWindowMenu;
+    HMENU hHelpMenu;
+};
+
 struct Layout
 {
     struct LayoutConfig     config;
@@ -195,6 +204,7 @@ struct Window
     struct Config    config;
     bool             isInitDone;
     HACCEL           hAccel;
+    struct MenuBar   menuBar;
     struct Layout    layout;
     HWND             hWnd;
     HWND             hStaticDesc;
@@ -2102,7 +2112,15 @@ OpenJsonConfig(_In_ struct Window *win)
 
     win->nullableOpenJsonConfigHThread = hThread;
 
-// TODO: Disable menu item
+    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enablemenuitem
+    if (-1 == EnableMenuItem(win->menuBar.hFileMenu,          // [in] HMENU hMenu
+                             IDM_MENU_FILE_OPEN_JSON_CONFIG,  // [in] UINT  uIDEnableItem
+                             MF_BYCOMMAND | MF_GRAYED))       // [in] UINT  uEnable
+    {
+        Win32LastErrorFPutWSThenAbort(stderr,  // _In_ FILE          *stream
+                                               // _In_ const wchar_t *format
+                                      L"-1 == EnableMenuItem(win->menuBar.hFileMenu, IDM_MENU_FILE_OPEN_JSON_CONFIG, MF_BYCOMMAND | MF_GRAYED)");
+    }
 }
 
 // Ref: https://learn.microsoft.com/en-us/windows/win32/menurc/wm-command
@@ -2532,32 +2550,41 @@ WindowProc_CUSTOM_WM_OPEN_JSON_CONFIG_DONE(_In_ const HWND   hWnd,
                 | WIN32_MESSAGE_BOX_MESSAGE_HAS_SUNKEN_BORDER));
 
         Win32WStrFreeDataOrAbort(&errorWStr);  // _Inout_ struct Win32WStr *wstr
+    }
+    else {
+        ConfigFreeDataOrAbort(&win->config);  // _Inout_ struct Config *config
 
-        return;
+        win->config = config;
+
+        ReloadListViewItemsFromConfig(win);  // _In_ const struct Window *win
+
+        // Intentional: We need to set an *unscaled* logical font.
+        LOGFONTW logicalFont = win->layout.logicalFont;
+        logicalFont.lfHeight = win->layout.config.fontPointSize;
+
+        __attribute__((unused))
+        const LONG clickedButtonId =
+            Win32MessageBoxCreate(
+                hWnd,               // _In_opt_ const HWND              nullableParentHWnd
+                &logicalFont,       // _In_opt_ const LOGFONTW         *nullableLogicalFont
+                &WIN32_WSTR_FROM_CONST_LITERAL(L"JSON config reloaded."),  // _In_     const struct Win32WStr *textWStr
+                &APP_CAPTION_WSTR,  // _In_     const struct Win32WStr *captionWStr
+                (UINT) (            // _In_     const UINT              type
+                    MB_ICONINFORMATION  // "An icon consisting of a lowercase letter i in a circle appears in the message box."
+                    | MB_OK));          // "The message box contains one push button: OK. This is the default."
+
+        WIN32_DEBUG_BREAKPOINT;
     }
 
-    ConfigFreeDataOrAbort(&win->config);  // _Inout_ struct Config *config
-
-    win->config = config;
-
-    ReloadListViewItemsFromConfig(win);  // _In_ const struct Window *win
-
-    // Intentional: We need to set an *unscaled* logical font.
-    LOGFONTW logicalFont = win->layout.logicalFont;
-    logicalFont.lfHeight = win->layout.config.fontPointSize;
-
-    __attribute__((unused))
-    const LONG clickedButtonId =
-        Win32MessageBoxCreate(
-            hWnd,           // _In_opt_ const HWND              nullableParentHWnd
-            &logicalFont,   // _In_opt_ const LOGFONTW         *nullableLogicalFont
-            &WIN32_WSTR_FROM_CONST_LITERAL(L"JSON config reloaded."),  // _In_     const struct Win32WStr *textWStr
-            &APP_CAPTION_WSTR,  // _In_     const struct Win32WStr *captionWStr
-            (UINT) (            // _In_     const UINT              type
-                MB_ICONINFORMATION  // "An icon consisting of a lowercase letter i in a circle appears in the message box."
-                | MB_OK));          // "The message box contains one push button: OK. This is the default."
-
-    WIN32_DEBUG_BREAKPOINT;
+    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enablemenuitem
+    if (-1 == EnableMenuItem(win->menuBar.hFileMenu,          // [in] HMENU hMenu
+                             IDM_MENU_FILE_OPEN_JSON_CONFIG,  // [in] UINT  uIDEnableItem
+                             MF_BYCOMMAND | MF_ENABLED))      // [in] UINT  uEnable
+    {
+        Win32LastErrorFPutWSThenAbort(stderr,  // _In_ FILE          *stream
+                                               // _In_ const wchar_t *format
+                                      L"-1 == EnableMenuItem(win->menuBar.hFileMenu, IDM_MENU_FILE_OPEN_JSON_CONFIG, MF_BYCOMMAND | MF_ENABLED)");
+    }
 }
 
 /**
@@ -2901,7 +2928,7 @@ ParseCommandLineArgsOrAbort(_Out_ struct Win32WStr *configFilePathWStr)
                      __wargv[1]);         // _In_    ...
 }
 
-HMENU
+struct MenuBar
 CreateMainMenu()
 {
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createmenu
@@ -2977,7 +3004,14 @@ CreateMainMenu()
                                  MF_OWNERDRAW,                      // [in]           UINT     uFlags
                                  (UINT_PTR) IDM_MENU_HELP_ABOUT,    // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_HELP_ABOUT);  // [in, optional] LPCWSTR  lpNewItem
-    return hMenuBar;
+    struct MenuBar menuBar = {
+        .hMenuBar    = hMenuBar,
+        .hFileMenu   = hFileMenu,
+        .hEditMenu   = hEditMenu,
+        .hWindowMenu = hWindowMenu,
+        .hHelpMenu   = hHelpMenu,
+    };
+    return menuBar;
 }
 
 // Ref: https://stackoverflow.com/a/13872211/257299
@@ -3120,7 +3154,7 @@ wWinMain(HINSTANCE hInstance,      // The operating system uses this value to id
                                       L"RegisterClassW");  // _In_ const wchar_t *msg
     }
 
-    HMENU hMenuBar = CreateMainMenu();
+    global.win.menuBar = CreateMainMenu();
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createwindowexw
     // Before this function returns, the following window messages are received by wndproc: WM_GETMINMAXINFO, WM_NCCREATE, WM_NCCALCSIZE, WM_CREATE
@@ -3158,7 +3192,7 @@ wWinMain(HINSTANCE hInstance,      // The operating system uses this value to id
             // "If the nWidth parameter is set to CW_USEDEFAULT, the system ignores nHeight."
             0,                                 // [in]           int       nHeight
             NULL,                              // [in, optional] HWND      hWndParent
-            hMenuBar,                          // [in, optional] HMENU     hMenu
+            global.win.menuBar.hMenuBar,       // [in, optional] HMENU     hMenu
             hInstance,                         // [in, optional] HINSTANCE hInstance
             &global.win);                      // [in, optional] LPVOID    lpParam
 
