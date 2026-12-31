@@ -1,3 +1,10 @@
+/**
+ * Copyright (C) Kevin Connor ARPE (kevinarpe@gmail.com)
+ *
+ * This file is part of NuWin32/Passport.
+ * NuWin32/Passport is free software under the GNU GPL v3 or later.
+ * See the LICENSE file or https://www.gnu.org/licenses/ for details.
+ */
 #include "config_entry.h"
 #include "win32_assert.h"
 

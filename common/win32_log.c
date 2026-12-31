@@ -1,3 +1,10 @@
+/**
+ * Copyright (C) Kevin Connor ARPE (kevinarpe@gmail.com)
+ *
+ * This file is part of NuWin32/Common.
+ * NuWin32/Common is free software under the GNU GPL v3 or later.
+ * See the LICENSE file or https://www.gnu.org/licenses/ for details.
+ */
 #include "win32_log.h"
 #include "win32.h"
 // Intentional: "win32_assert.h" is not used here because it uses this library.
