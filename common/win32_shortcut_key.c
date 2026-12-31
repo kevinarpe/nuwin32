@@ -12,23 +12,22 @@
 #include <stddef.h>
 #include <wchar.h>
 
-const struct Win32WStr WIN32_KM_SHIFT_ANY_WSTR   = WIN32_WSTR_FROM_CONST_LITERAL(L"Shift");
-const struct Win32WStr WIN32_KM_SHIFT_LEFT_WSTR  = WIN32_WSTR_FROM_CONST_LITERAL(L"LShift");
-const struct Win32WStr WIN32_KM_SHIFT_RIGHT_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"RShift");
-const struct Win32WStr WIN32_KM_CTRL_ANY_WSTR    = WIN32_WSTR_FROM_CONST_LITERAL(L"Ctrl");
-const struct Win32WStr WIN32_KM_CTRL_LEFT_WSTR   = WIN32_WSTR_FROM_CONST_LITERAL(L"LCtrl");
-const struct Win32WStr WIN32_KM_CTRL_RIGHT_WSTR  = WIN32_WSTR_FROM_CONST_LITERAL(L"RCtrl");
-const struct Win32WStr WIN32_KM_ALT_ANY_WSTR     = WIN32_WSTR_FROM_CONST_LITERAL(L"Alt");
-const struct Win32WStr WIN32_KM_ALT_LEFT_WSTR    = WIN32_WSTR_FROM_CONST_LITERAL(L"LAlt");
-const struct Win32WStr WIN32_KM_ALT_RIGHT_WSTR   = WIN32_WSTR_FROM_CONST_LITERAL(L"RAlt");
-const struct Win32WStr WIN32_KM_WIN_ANY_WSTR     = WIN32_WSTR_FROM_CONST_LITERAL(L"Win");
-const struct Win32WStr WIN32_KM_WIN_LEFT_WSTR    = WIN32_WSTR_FROM_CONST_LITERAL(L"LWin");
-const struct Win32WStr WIN32_KM_WIN_RIGHT_WSTR   = WIN32_WSTR_FROM_CONST_LITERAL(L"RWin");
+static const struct Win32WStr WIN32_KM_SHIFT_ANY_WSTR   = WIN32_WSTR_FROM_CONST_LITERAL(L"Shift");
+static const struct Win32WStr WIN32_KM_SHIFT_LEFT_WSTR  = WIN32_WSTR_FROM_CONST_LITERAL(L"LShift");
+static const struct Win32WStr WIN32_KM_SHIFT_RIGHT_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"RShift");
+static const struct Win32WStr WIN32_KM_CTRL_ANY_WSTR    = WIN32_WSTR_FROM_CONST_LITERAL(L"Ctrl");
+static const struct Win32WStr WIN32_KM_CTRL_LEFT_WSTR   = WIN32_WSTR_FROM_CONST_LITERAL(L"LCtrl");
+static const struct Win32WStr WIN32_KM_CTRL_RIGHT_WSTR  = WIN32_WSTR_FROM_CONST_LITERAL(L"RCtrl");
+static const struct Win32WStr WIN32_KM_ALT_ANY_WSTR     = WIN32_WSTR_FROM_CONST_LITERAL(L"Alt");
+static const struct Win32WStr WIN32_KM_ALT_LEFT_WSTR    = WIN32_WSTR_FROM_CONST_LITERAL(L"LAlt");
+static const struct Win32WStr WIN32_KM_ALT_RIGHT_WSTR   = WIN32_WSTR_FROM_CONST_LITERAL(L"RAlt");
+static const struct Win32WStr WIN32_KM_WIN_ANY_WSTR     = WIN32_WSTR_FROM_CONST_LITERAL(L"Win");
+static const struct Win32WStr WIN32_KM_WIN_LEFT_WSTR    = WIN32_WSTR_FROM_CONST_LITERAL(L"LWin");
+static const struct Win32WStr WIN32_KM_WIN_RIGHT_WSTR   = WIN32_WSTR_FROM_CONST_LITERAL(L"RWin");
 
 // Ref: https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes
-// extern
-const struct Win32KeyModifier
-WIN32_VIRTUAL_KEY_CODE_MAP[256] =
+static const struct Win32KeyModifier
+VIRTUAL_KEY_CODE_MAP[256] =
 {
     [VK_SHIFT]    = { .keyModifierFlags = WIN32_KM_SHIFT_LEFT | WIN32_KM_SHIFT_RIGHT, .keyModifierWStr = WIN32_KM_SHIFT_ANY_WSTR },
     [VK_LSHIFT]   = { .keyModifierFlags = WIN32_KM_SHIFT_LEFT,                        .keyModifierWStr = WIN32_KM_SHIFT_LEFT_WSTR },
@@ -46,50 +45,6 @@ WIN32_VIRTUAL_KEY_CODE_MAP[256] =
     // Note: VK_WIN does not exist!
     [VK_LWIN]     = { .keyModifierFlags = WIN32_KM_WIN_LEFT,                          .keyModifierWStr = WIN32_KM_WIN_LEFT_WSTR },
     [VK_RWIN]     = { .keyModifierFlags = WIN32_KM_WIN_RIGHT,                         .keyModifierWStr = WIN32_KM_WIN_RIGHT_WSTR },
-};
-/*
-// extern
-const enum EWin32KeyModifier
-WIN32_VIRTUAL_KEY_CODE_TO_KEY_MODIFIER_ARR[256] =
-{
-    [VK_SHIFT]    = WIN32_KM_SHIFT_ANY,
-    [VK_LSHIFT]   = WIN32_KM_SHIFT_LEFT,
-    [VK_RSHIFT]   = WIN32_KM_SHIFT_RIGHT,
-
-    [VK_CONTROL]  = WIN32_KM_CTRL_ANY,
-    [VK_LCONTROL] = WIN32_KM_CTRL_LEFT,
-    [VK_RCONTROL] = WIN32_KM_CTRL_RIGHT,
-
-    // Alt
-    [VK_MENU]     = WIN32_KM_ALT_ANY,
-    [VK_LMENU]    = WIN32_KM_ALT_LEFT,
-    [VK_RMENU]    = WIN32_KM_ALT_RIGHT,
-
-    // Note: VK_WIN does not exist!
-    [VK_LWIN]     = WIN32_KM_WIN_LEFT,
-    [VK_RWIN]     = WIN32_KM_WIN_RIGHT,
-};
-*/
-// extern
-const struct Win32WStr
-WIN32_VIRTUAL_KEY_CODE_TO_WSTR[256] =
-{
-    [VK_SHIFT]    = WIN32_KM_SHIFT_ANY_WSTR,
-    [VK_LSHIFT]   = WIN32_KM_SHIFT_LEFT_WSTR,
-    [VK_RSHIFT]   = WIN32_KM_SHIFT_RIGHT_WSTR,
-
-    [VK_CONTROL]  = WIN32_KM_CTRL_ANY_WSTR,
-    [VK_LCONTROL] = WIN32_KM_CTRL_LEFT_WSTR,
-    [VK_RCONTROL] = WIN32_KM_CTRL_RIGHT_WSTR,
-
-    // Alt
-    [VK_MENU]     = WIN32_KM_ALT_ANY_WSTR,
-    [VK_LMENU]    = WIN32_KM_ALT_LEFT_WSTR,
-    [VK_RMENU]    = WIN32_KM_ALT_RIGHT_WSTR,
-
-    // Note: VK_WIN does not exist!
-    [VK_LWIN]     = WIN32_KM_WIN_LEFT_WSTR,
-    [VK_RWIN]     = WIN32_KM_WIN_RIGHT_WSTR,
 };
 
 // extern
@@ -118,23 +73,23 @@ struct KeyMod
 const struct KeyMod KEY_MOD_ARR[] =
 {
     // Ref(offsetof): https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/offsetof-macro?view=msvc-170
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_SHIFT],    .offset = offsetof(struct Win32ShortcutKey, keyModifiersShift) },
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_LSHIFT],   .offset = offsetof(struct Win32ShortcutKey, keyModifiersShift) },
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_RSHIFT],   .offset = offsetof(struct Win32ShortcutKey, keyModifiersShift) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_SHIFT],    .offset = offsetof(struct Win32ShortcutKey, keyModifiersShift) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_LSHIFT],   .offset = offsetof(struct Win32ShortcutKey, keyModifiersShift) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_RSHIFT],   .offset = offsetof(struct Win32ShortcutKey, keyModifiersShift) },
 
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_CONTROL],  .offset = offsetof(struct Win32ShortcutKey, keyModifiersCtrl) },
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_LCONTROL], .offset = offsetof(struct Win32ShortcutKey, keyModifiersCtrl) },
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_RCONTROL], .offset = offsetof(struct Win32ShortcutKey, keyModifiersCtrl) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_CONTROL],  .offset = offsetof(struct Win32ShortcutKey, keyModifiersCtrl) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_LCONTROL], .offset = offsetof(struct Win32ShortcutKey, keyModifiersCtrl) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_RCONTROL], .offset = offsetof(struct Win32ShortcutKey, keyModifiersCtrl) },
 
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_MENU],     .offset = offsetof(struct Win32ShortcutKey, keyModifiersAlt) },
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_LMENU],    .offset = offsetof(struct Win32ShortcutKey, keyModifiersAlt) },
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_RMENU],    .offset = offsetof(struct Win32ShortcutKey, keyModifiersAlt) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_MENU],     .offset = offsetof(struct Win32ShortcutKey, keyModifiersAlt) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_LMENU],    .offset = offsetof(struct Win32ShortcutKey, keyModifiersAlt) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_RMENU],    .offset = offsetof(struct Win32ShortcutKey, keyModifiersAlt) },
 
     // Note: VK_WIN does not exist!
     { .mod = { .keyModifierFlags = WIN32_KM_WIN_LEFT | WIN32_KM_WIN_RIGHT, .keyModifierWStr = WIN32_KM_WIN_ANY_WSTR },
                                                       .offset = offsetof(struct Win32ShortcutKey, keyModifiersWin) },
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_LWIN],     .offset = offsetof(struct Win32ShortcutKey, keyModifiersWin) },
-    { .mod = WIN32_VIRTUAL_KEY_CODE_MAP[VK_RWIN],     .offset = offsetof(struct Win32ShortcutKey, keyModifiersWin) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_LWIN],     .offset = offsetof(struct Win32ShortcutKey, keyModifiersWin) },
+    { .mod = VIRTUAL_KEY_CODE_MAP[VK_RWIN],     .offset = offsetof(struct Win32ShortcutKey, keyModifiersWin) },
 };
 
 static bool

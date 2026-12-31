@@ -26,41 +26,17 @@ enum EWin32KeyModifierFlag
     WIN32_KM_WIN_RIGHT   = 128,
 };
 
-extern const struct Win32WStr WIN32_KM_SHIFT_ANY_WSTR  ;  // = WIN32_WSTR_FROM_LITERAL(L"Shift");
-extern const struct Win32WStr WIN32_KM_SHIFT_LEFT_WSTR ;  // = WIN32_WSTR_FROM_LITERAL(L"LShift");
-extern const struct Win32WStr WIN32_KM_SHIFT_RIGHT_WSTR;  // = WIN32_WSTR_FROM_LITERAL(L"RShift");
-extern const struct Win32WStr WIN32_KM_CTRL_ANY_WSTR   ;  // = WIN32_WSTR_FROM_LITERAL(L"Ctrl");
-extern const struct Win32WStr WIN32_KM_CTRL_LEFT_WSTR  ;  // = WIN32_WSTR_FROM_LITERAL(L"LCtrl");
-extern const struct Win32WStr WIN32_KM_CTRL_RIGHT_WSTR ;  // = WIN32_WSTR_FROM_LITERAL(L"RCtrl");
-extern const struct Win32WStr WIN32_KM_ALT_ANY_WSTR    ;  // = WIN32_WSTR_FROM_LITERAL(L"Alt");
-extern const struct Win32WStr WIN32_KM_ALT_LEFT_WSTR   ;  // = WIN32_WSTR_FROM_LITERAL(L"LAlt");
-extern const struct Win32WStr WIN32_KM_ALT_RIGHT_WSTR  ;  // = WIN32_WSTR_FROM_LITERAL(L"RAlt");
-extern const struct Win32WStr WIN32_KM_WIN_ANY_WSTR    ;  // = WIN32_WSTR_FROM_LITERAL(L"Win");
-extern const struct Win32WStr WIN32_KM_WIN_LEFT_WSTR   ;  // = WIN32_WSTR_FROM_LITERAL(L"LWin");
-extern const struct Win32WStr WIN32_KM_WIN_RIGHT_WSTR  ;  // = WIN32_WSTR_FROM_LITERAL(L"RWin");
-
 struct Win32KeyModifier
 {
     enum EWin32KeyModifierFlag keyModifierFlags;
     struct Win32WStr           keyModifierWStr;
 };
 
-// Ref: https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes
-// Win32 virtual key code -> struct w/ enum EWin32KeyModifierFlag + wide C-string
-extern const struct Win32KeyModifier WIN32_VIRTUAL_KEY_CODE_MAP[256];      // = { [VK_SHIFT] = ... }
-
-// Win32 virtual key code -> enum EWin32KeyModifierFlag
-//extern const enum EWin32KeyModifier  WIN32_VIRTUAL_KEY_CODE_TO_KEY_MODIFIER_ARR[256];  // = { [VK_LSHIFT] = WIN32_KM_SHIFT_LEFT, ... }
-
-// Win32 virtual key code -> wide C-string
-extern const struct Win32WStr        WIN32_VIRTUAL_KEY_CODE_TO_WSTR[256];  // = { [VK_LSHIFT] = WIN32_KM_SHIFT_LEFT_WSTR, ... }
-
 /**
  * @see WIN32_SHORTCUT_KEY_EMPTY
  */
 struct Win32ShortcutKey
 {
-//    enum EWin32KeyModifierFlag keyModifiers;
     enum EWin32KeyModifierFlag keyModifiersShift;
     enum EWin32KeyModifierFlag keyModifiersCtrl;
     enum EWin32KeyModifierFlag keyModifiersAlt;
