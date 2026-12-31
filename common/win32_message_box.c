@@ -44,16 +44,31 @@ enum {
     MB_IDC_ICON     = 10000,
     MB_IDC_RICHEDIT = 10001,
 
-    MB_RICHTEXT_IDM_UNDO      = 10002,
-    MB_RICHTEXT_IDM_CUT       = 10003,
-    MB_RICHTEXT_IDM_COPY      = 10004,
-    MB_RICHTEXT_IDM_PASTE     = 10005,
-    MB_RICHTEXT_IDM_DELETE    = 10006,
-    MB_RICHTEXT_IDM_SELECTALL = 10007,
+    MB_IDM_ACCEL_RETURN = 10002,
+    MB_IDM_ACCEL_ESCAPE = 10003,
 
-    MB_RICHTEXT_URL_IDM_OPEN_LINK         = 10008,
-    MB_RICHTEXT_URL_IDM_COPY_LINK_ADDRESS = 10009,
-    MB_RICHTEXT_URL_IDM_COPY_LINK_TEXT    = 10010,
+    MB_RICHTEXT_IDM_UNDO      = 10004,
+    MB_RICHTEXT_IDM_CUT       = 10005,
+    MB_RICHTEXT_IDM_COPY      = 10006,
+    MB_RICHTEXT_IDM_PASTE     = 10007,
+    MB_RICHTEXT_IDM_DELETE    = 10008,
+    MB_RICHTEXT_IDM_SELECTALL = 10009,
+
+    MB_RICHTEXT_URL_IDM_OPEN_LINK         = 10010,
+    MB_RICHTEXT_URL_IDM_COPY_LINK_ADDRESS = 10011,
+    MB_RICHTEXT_URL_IDM_COPY_LINK_TEXT    = 10012,
+};
+
+// Ref(ACCEL): https://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-accel
+// "cmd: WORD: The accelerator identifier. This value is placed in the low-order word of the wParam parameter
+//             of the WM_COMMAND or WM_SYSCOMMAND message when the accelerator is pressed."
+// Ref(VK_*): https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes
+const ACCEL RETURN_ACCEL_ARR[] = {
+    { .fVirt = (BYTE) FVIRTKEY, .key = (WORD) VK_RETURN, .cmd = (WORD) MB_IDM_ACCEL_RETURN },
+};
+
+const ACCEL ESCAPE_ACCEL_ARR[] = {
+    { .fVirt = (BYTE) FVIRTKEY, .key = (WORD) VK_ESCAPE, .cmd = (WORD) MB_IDM_ACCEL_ESCAPE },
 };
 
 const struct Win32MenuItemData POPUP_MENU_ITEM_RICHTEXT_IDM_UNDO = {
@@ -361,6 +376,8 @@ struct Window
     HWND                           nullableHWndStaticIcon;
     HWND                           hWndRichEditMessage;
     struct HWNDArr                 hWndButtonArr;
+    HACCEL                         nullableEscapeHAccel;
+    HACCEL                         nullableEnterHAccel;
     HMENU                          hMenuRichEditPopupRegular;
     HMENU                          hMenuRichEditPopupUrl;
     // @Nullable
@@ -369,6 +386,50 @@ struct Window
     struct Url                    *nullableContextMenuUrl;
     LONG                           clickedButtonId;  // reset to WIN32_MESSAGE_BOX_INVALID_BUTTON_ID on show
 };
+
+static void
+StaticDestroyAcceleratorTable(_Inout_ HACCEL                 *hAccel,
+                              _In_    const struct Win32WStr *desc)
+{
+    WIN32_ASSERT(NULL != hAccel);  // _In_ const bool assertResult
+    Win32WStrAssertValid(desc);  // _In_ const struct Win32WStr *wstr
+
+    if (NULL != *hAccel)
+    {
+        // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-destroyacceleratortable
+        if (0 == DestroyAcceleratorTable(*hAccel))  // [in] HACCEL hAccel
+        {
+            Win32LastErrorFPrintFWThenAbort(
+                stderr,                                // _In_ FILE          *stream
+                L"0 == DestroyAcceleratorTable(%ls)",  // _In_ const wchar_t *format
+                desc->arr);                            // _In_ ...
+        }
+
+        *hAccel = NULL;
+    }
+}
+
+static void
+StaticDestroyPopupMenu(_Inout_ HMENU                  *hMenu,
+                       _In_    const struct Win32WStr *desc)
+{
+    WIN32_ASSERT(NULL != hMenu);  // _In_ const bool assertResult
+    Win32WStrAssertValid(desc);  // _In_ const struct Win32WStr *wstr
+
+    if (NULL != *hMenu)
+    {
+        // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-destroymenu
+        if (0 == DestroyMenu(*hMenu))  // [in] HMENU hMenu
+        {
+            Win32LastErrorFPrintFWThenAbort(
+                stderr,                    // _In_ FILE          *stream
+                L"0 == DestroyMenu(%ls)",  // _In_ const wchar_t *format
+                desc->arr);                // _In_ ...
+        }
+
+        *hMenu = NULL;
+    }
+}
 
 static void
 StaticWindowFreeOrAbort(_Inout_ struct Window **win)
@@ -383,6 +444,18 @@ StaticWindowFreeOrAbort(_Inout_ struct Window **win)
     StaticLayoutFreeDataOrAbort(&wwin->layout);  // _Inout_ struct Layout *layout)
 
     HWNDArrFreeDataOrAbort(&wwin->hWndButtonArr);
+
+    StaticDestroyAcceleratorTable(&wwin->nullableEscapeHAccel,                                     // _Inout_ HACCEL                 *hAccel
+                                  &WIN32_WSTR_FROM_CONST_LITERAL(L"wwin->nullableEscapeHAccel"));  // _In_    const struct Win32WStr *desc
+
+    StaticDestroyAcceleratorTable(&wwin->nullableEnterHAccel,                                     // _Inout_ HACCEL                 *hAccel
+                                  &WIN32_WSTR_FROM_CONST_LITERAL(L"wwin->nullableEnterHAccel"));  // _In_    const struct Win32WStr *desc
+
+    StaticDestroyPopupMenu(&wwin->hMenuRichEditPopupRegular,                                     // _Inout_ HMENU                  *hMenu
+                           &WIN32_WSTR_FROM_CONST_LITERAL(L"wwin->hMenuRichEditPopupRegular"));  // _In_    const struct Win32WStr *desc
+
+    StaticDestroyPopupMenu(&wwin->hMenuRichEditPopupUrl,                                     // _Inout_ HMENU                  *hMenu
+                           &WIN32_WSTR_FROM_CONST_LITERAL(L"wwin->hMenuRichEditPopupUrl"));  // _In_    const struct Win32WStr *desc
 
     Win32FreeOrAbort((void **) win);  // _Inout_ void **p
 }
@@ -1818,7 +1891,7 @@ StaticResizeWindow(_In_ const HWND           hWnd,
                           r->size.cy,                      // [in]           int  cy
                           SWP_NOACTIVATE | SWP_NOZORDER))  // [in]           UINT uFlags
     {
-        Win32LastErrorFPutWSThenAbort(stderr,                       // _In_ FILE          *stream
+        Win32LastErrorFPutWSThenAbort(stderr,                            // _In_ FILE          *stream
                                       L"0 == SetWindowPos(hWnd, ...)");  // _In_ const wchar_t *msg
     }
 }
@@ -1914,7 +1987,7 @@ StaticCalcWindowLayout(_Inout_ struct Window *win)
         {
             Win32LastErrorFPrintFWThenAbort(
                 stderr,                                                                             // _In_ FILE          *stream
-                L"CreateFontIndirectW(lfHeight:%d, lfFaceName[%ls])",                               // _In_ const wchar_t *format
+                L"NULL == CreateFontIndirectW(lfHeight:%d, lfFaceName[%ls])",                       // _In_ const wchar_t *format
                 win->layout.scaledLogicalFont.lfHeight, win->layout.scaledLogicalFont.lfFaceName);  // ...
         }
     }
@@ -2095,7 +2168,8 @@ StaticCalcWindowLayout(_Inout_ struct Window *win)
 */
     LONG nextButtonRight = width3 - scaledSpacing;
 
-    for (size_t i = 0; i < win->b->buttons.arr.len; ++i)
+    // Intentional: Iterate in reverse.  This is tricky to do with an unsigned 64-bit iterator!
+    for (size_t i = win->b->buttons.arr.len - 1; i < (size_t) -1; --i)
     {
         const SIZE *buttonSize = buttonSizeArr + i;
 
@@ -2148,10 +2222,10 @@ StaticRefreshWindowLayout(_Inout_ struct Window *win)
     if (NULL != win->nullableHWndStaticIcon)
     {
         StaticResizeWindow(win->nullableHWndStaticIcon,  // _In_ const HWND           hWnd
-                           &win->layout.iconRectEx);  // _In_ const struct RECTEx *r
+                           &win->layout.iconRectEx);     // _In_ const struct RECTEx *r
     }
 
-    StaticResizeWindow(win->hWndRichEditMessage,        // _In_ const HWND           hWnd
+    StaticResizeWindow(win->hWndRichEditMessage,     // _In_ const HWND           hWnd
                        &win->layout.messageRectEx);  // _In_ const struct RECTEx *r
 
     for (size_t i = 0; i < win->b->buttons.arr.len; ++i)
@@ -2549,7 +2623,7 @@ StaticWindowProc_WM_CREATE(_In_ const HWND   hWnd,
         if (NULL == hButton)
         {
             Win32LastErrorFPrintFWThenAbort(
-                stderr,                                                // _In_ FILE *stream
+                stderr,                                                // _In_ FILE          *stream
                 L"hButton/%d/%ls: CreateWindowExW(lpClassName[%ls])",  // _In_ const wchar_t *format
                 button->id, button->labelWStr.arr, WC_BUTTONW);        // ...
         }
@@ -2570,9 +2644,43 @@ StaticWindowProc_WM_CREATE(_In_ const HWND   hWnd,
                 FALSE,  // [in] WORD loword
                 0));    // [in] WORD hiword
     }
+
+    if (WIN32_MESSAGE_BOX_INVALID_BUTTON_ID != win->b->buttons.defaultButtonId)
+    {
+        // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createacceleratortablew
+        win->nullableEnterHAccel =
+            CreateAcceleratorTableW(
+                (ACCEL *) RETURN_ACCEL_ARR,           // [in] LPACCEL paccel
+                WIN32_ARRAY_SIZE(RETURN_ACCEL_ARR));  // [in] int     cAccel
+
+        if (NULL == win->nullableEnterHAccel)
+        {
+            Win32LastErrorFPutWSThenAbort(stderr,                                                      // _In_ FILE          *stream
+                                          L"NULL == CreateAcceleratorTableW(RETURN_ACCEL_ARR, ...)");  // _In_ const wchar_t *msg
+        }
+    }
+
+    if (WIN32_MESSAGE_BOX_INVALID_BUTTON_ID != win->b->buttons.escapeButtonId)
+    {
+        // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createacceleratortablew
+        win->nullableEscapeHAccel =
+            CreateAcceleratorTableW(
+                (ACCEL *) ESCAPE_ACCEL_ARR,           // [in] LPACCEL paccel
+                WIN32_ARRAY_SIZE(ESCAPE_ACCEL_ARR));  // [in] int     cAccel
+
+        if (NULL == win->nullableEscapeHAccel)
+        {
+            Win32LastErrorFPutWSThenAbort(stderr,                                                      // _In_ FILE          *stream
+                                          L"NULL == CreateAcceleratorTableW(ESCAPE_ACCEL_ARR, ...)");  // _In_ const wchar_t *msg
+        }
+    }
+
 // TODO: Add tooltip dialog, icon, message to "Ctrl+C to copy message"
 // TODO: Add system menu entry to Copy message\tCtrl+C
 // TODO: Add __FILE__/__LINE__ macros for *any* error reporting.
+// TODO: Use shared lib to draw owner menus from Passport main window
+// TODO: Fix bad error message when fail to parse JSON
+// TODO: Double check your button size algorithm.  Still looks too big!
 }
 
 static void
@@ -2632,7 +2740,6 @@ StaticWindowProc_WM_DPICHANGED(_In_ const HWND   hWnd,
                                //  of the current window scaled for the new DPI.
                                //  The expectation is that apps will reposition and resize windows based on the suggestions
                                //  provided by lParam when handling this message."
-                               __attribute__((unused))
                                _In_ const LPARAM lParam)
 {
     struct Window *win =
@@ -2640,7 +2747,38 @@ StaticWindowProc_WM_DPICHANGED(_In_ const HWND   hWnd,
                                              WINDOW_PTR_INDEX,  // _In_ const int      index
                                              L"GetWindowLongPtrW(hWnd, WINDOW_PTR_INDEX)");  // _In_ const wchar_t *description
 
+    // The strategy here: Only use top left point from the suggested window non-client rect.
+    // Preserve the width and height from StaticRefreshWindowLayout().
+    RECT *windowNonClientRect = (RECT *) lParam;
+
+    // This will update win->layout.windowNonClientRectEx.
     StaticRefreshWindowLayout(win);  // _Inout_ struct Window *win
+
+    // If negative, we need to shift the window left, else right.
+    const LONG leftDiff = windowNonClientRect->left - win->layout.windowNonClientRectEx.r.left;
+    // If negative, we need to shift the window up, else down.
+    const LONG topDiff = windowNonClientRect->top - win->layout.windowNonClientRectEx.r.top;
+
+    if (0 != leftDiff || 0 != topDiff)
+    {
+        // Intentional: It is safe to only operate on RECTEx.r because we *only* shift left/right/up/down.
+        // We do not touch width or height.
+        RECT *r = &win->layout.windowNonClientRectEx.r;
+        // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-offsetrect
+        if (0 == OffsetRect(r,         // [in, out] LPRECT lprc
+                            leftDiff,  // [in]      int    dx
+                            topDiff))  // [in]      int    dy
+        {
+            Win32LastErrorFPrintFWThenAbort(
+                stderr,                                                    // _In_ FILE          *stream
+                                                                           // _In_ const wchar_t *format
+                L"0 == OffsetRect(&win->layout.windowNonClientRectEx.r{left=%d, top=%d, right=%d, bottom=%d}, leftDiff:%d, topDiff:%d)",
+                r->left, r->top, r->right, r->bottom, leftDiff, topDiff);  // ...
+        }
+
+        StaticResizeWindow(win->hWnd,                            // _In_ const HWND           hWnd
+                           &win->layout.windowNonClientRectEx);  // _In_ const struct RECTEx *r
+    }
 }
 
 // Ref: https://learn.microsoft.com/en-us/windows/win32/menurc/wm-command
@@ -2678,7 +2816,7 @@ StaticWindowProc_WM_COMMAND(_In_ const HWND   hWnd,
                 .iCtrlId      = 0,
                 .hItemHandle  = win->hWnd,
                 .dwContextId  = 0,
-                .MousePos     = (POINT) {.x = 0, .y = 0},
+                .MousePos     = (POINT) { .x = 0, .y = 0 },
             };
 
             // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessage
@@ -2705,6 +2843,16 @@ StaticWindowProc_WM_COMMAND(_In_ const HWND   hWnd,
                 }
             }
         }
+    }
+    else if (1 == HIWORD(wParam) && MB_IDM_ACCEL_RETURN == LOWORD(wParam))
+    {
+        win->clickedButtonId = win->b->buttons.defaultButtonId;
+        mustHideMainWindow = true;
+    }
+    else if (1 == HIWORD(wParam) && MB_IDM_ACCEL_ESCAPE == LOWORD(wParam))
+    {
+        win->clickedButtonId = win->b->buttons.escapeButtonId;
+        mustHideMainWindow = true;
     }
 
     if (mustHideMainWindow)

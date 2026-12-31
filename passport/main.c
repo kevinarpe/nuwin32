@@ -706,10 +706,10 @@ ListViewSubclassProc_WM_CONTEXTMENU(__attribute__((unused))
  * @return if this message was processed
  */
 bool
-ListViewSubclassProc_WM_MEASUREITEM(__attribute__((unused))
-                                    _In_    const WPARAM   wParam,
-                                    _In_    const LPARAM   lParam,
-                                    _Inout_ struct Window *win)
+ListViewSubclassProc_WM_MEASUREITEM_Try(__attribute__((unused))
+                                        _In_    const WPARAM   wParam,
+                                        _In_    const LPARAM   lParam,
+                                        _Inout_ struct Window *win)
 {
     WIN32_ASSERT(NULL != win);  // _In_ const bool assertResult
 
@@ -770,10 +770,10 @@ ListViewSubclassProc_WM_MEASUREITEM(__attribute__((unused))
  * @return if this message was processed
  */
 bool
-ListViewSubclassProc_WM_DRAWITEM(__attribute__((unused))
-                                 _In_    const WPARAM   wParam,
-                                 _In_    const LPARAM   lParam,
-                                 _Inout_ struct Window *win)
+ListViewSubclassProc_WM_DRAWITEM_Try(__attribute__((unused))
+                                     _In_    const WPARAM   wParam,
+                                     _In_    const LPARAM   lParam,
+                                     _Inout_ struct Window *win)
 {
     WIN32_ASSERT(NULL != win);  // _In_ const bool assertResult
 
@@ -1049,9 +1049,9 @@ ListViewSubclassProc(_In_    HWND            hWnd,
         // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/wm-measureitem
         case WM_MEASUREITEM:
         {
-            if (ListViewSubclassProc_WM_MEASUREITEM(wParam,  // _In_    const WPARAM   wParam
-                                                    lParam,  // _In_    const LPARAM   lParam
-                                                    win))    // _Inout_ struct Window *win
+            if (ListViewSubclassProc_WM_MEASUREITEM_Try(wParam,  // _In_    const WPARAM   wParam
+                                                        lParam,  // _In_    const LPARAM   lParam
+                                                        win))    // _Inout_ struct Window *win
             {
                 // "If an application processes this message, it should return TRUE."
                 return TRUE;
@@ -1061,9 +1061,9 @@ ListViewSubclassProc(_In_    HWND            hWnd,
         // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/wm-drawitem
         case WM_DRAWITEM:
         {
-            if (ListViewSubclassProc_WM_DRAWITEM(wParam,  // _In_    const WPARAM   wParam
-                                                 lParam,  // _In_    const LPARAM   lParam
-                                                 win))    // _Inout_ struct Window *win
+            if (ListViewSubclassProc_WM_DRAWITEM_Try(wParam,  // _In_    const WPARAM   wParam
+                                                     lParam,  // _In_    const LPARAM   lParam
+                                                     win))    // _Inout_ struct Window *win
             {
                 // "If an application processes this message, it should return TRUE."
                 return TRUE;
@@ -2451,32 +2451,30 @@ WindowProc_WM_DPICHANGED(_In_ const HWND   hWnd,
 }
 
 bool
-WindowProc_WM_MEASUREITEM(_In_ const HWND   hWnd,
-                          _In_ const WPARAM wParam,
-                          _In_ const LPARAM lParam)
+WindowProc_WM_MEASUREITEM_Try(_In_ const HWND   hWnd,
+                              _In_ const WPARAM wParam,
+                              _In_ const LPARAM lParam)
 {
     WindowLayoutPreInitFirst(hWnd);  // _In_ const HWND hWnd
 
-    const bool b = 
-        ListViewSubclassProc_WM_MEASUREITEM(wParam,        // _In_    const WPARAM   wParam
-                                            lParam,        // _In_    const LPARAM   lParam
-                                            &global.win);  // _Inout_ struct Window *win
+    const bool b = ListViewSubclassProc_WM_MEASUREITEM_Try(wParam,        // _In_    const WPARAM   wParam
+                                                           lParam,        // _In_    const LPARAM   lParam
+                                                           &global.win);  // _Inout_ struct Window *win
     return b;
 }
 
 bool
-WindowProc_WM_DRAWITEM(_In_ const HWND   hWnd,
-                       _In_ const WPARAM wParam,
-                       _In_ const LPARAM lParam)
+WindowProc_WM_DRAWITEM_Try(_In_ const HWND   hWnd,
+                           _In_ const WPARAM wParam,
+                           _In_ const LPARAM lParam)
 {
     WIN32_ASSERTF(hWnd == global.win.hWnd,           // _In_ const bool     assertResult
                   L"hWnd:%p == global.win.hWnd:%p",  // _In_ const wchar_t *format
                   hWnd, global.win.hWnd);            // _In_ ...
 
-    const bool b = 
-        ListViewSubclassProc_WM_DRAWITEM(wParam,        // _In_    const WPARAM   wParam
-                                         lParam,        // _In_    const LPARAM   lParam
-                                         &global.win);  // _Inout_ struct Window *win
+    const bool b = ListViewSubclassProc_WM_DRAWITEM_Try(wParam,        // _In_    const WPARAM   wParam
+                                                        lParam,        // _In_    const LPARAM   lParam
+                                                        &global.win);  // _Inout_ struct Window *win
     return b;
 }
 
@@ -2731,9 +2729,9 @@ WindowProc(_In_ const HWND   hWnd,
         // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/wm-measureitem
         case WM_MEASUREITEM:
         {
-            if (WindowProc_WM_MEASUREITEM(hWnd,     // _In_ const HWND   hWnd
-                                          wParam,   // _In_ const WPARAM wParam
-                                          lParam))  // _In_ const LPARAM lParam
+            if (WindowProc_WM_MEASUREITEM_Try(hWnd,     // _In_ const HWND   hWnd
+                                              wParam,   // _In_ const WPARAM wParam
+                                              lParam))  // _In_ const LPARAM lParam
             {
                 // "If an application processes this message, it should return TRUE."
                 return TRUE;
@@ -2743,9 +2741,9 @@ WindowProc(_In_ const HWND   hWnd,
         // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/wm-drawitem
         case WM_DRAWITEM:
         {
-            if (WindowProc_WM_DRAWITEM(hWnd,     // _In_ const HWND   hWnd
-                                       wParam,   // _In_ const WPARAM wParam
-                                       lParam))  // _In_ const LPARAM lParam
+            if (WindowProc_WM_DRAWITEM_Try(hWnd,     // _In_ const HWND   hWnd
+                                           wParam,   // _In_ const WPARAM wParam
+                                           lParam))  // _In_ const LPARAM lParam
             {
                 // "If an application processes this message, it should return TRUE."
                 return TRUE;
@@ -3081,8 +3079,8 @@ wWinMain(HINSTANCE hInstance,      // The operating system uses this value to id
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createacceleratortablew
     global.win.hAccel =
         CreateAcceleratorTableW(
-            (ACCEL *) ACCEL_ARR,                        // [in] LPACCEL paccel
-            sizeof(ACCEL_ARR) / sizeof(ACCEL_ARR[0]));  // [in] int     cAccel
+            (ACCEL *) ACCEL_ARR,           // [in] LPACCEL paccel
+            WIN32_ARRAY_SIZE(ACCEL_ARR));  // [in] int     cAccel
 
     if (NULL == global.win.hAccel)
     {
