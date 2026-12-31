@@ -32,15 +32,15 @@ ConfigFreeDataOrAbort(_Inout_ struct Config *config)
     ConfigEntryArrFreeDataOrAbort(&config->configEntryArr);  // _Inout_ struct ConfigEntryArr *arr
 }
 
-const struct Win32WStr KEY_SHORTCUT_KEYS_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"shortcut_keys");
+static const struct Win32WStr KEY_SHORTCUT_KEYS_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"shortcut_keys");
 
-const struct Win32WStr KEY_ENTRIES_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"entries");
+static const struct Win32WStr KEY_ENTRIES_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"entries");
 
-const struct Win32WStr KEY_USERNAME_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"username");
+static const struct Win32WStr KEY_USERNAME_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"username");
 
-const struct Win32WStr KEY_PASSWORD_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"password");
+static const struct Win32WStr KEY_PASSWORD_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"password");
 
-const struct Win32WStr KEY_COMMENT_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"comment");
+static const struct Win32WStr KEY_COMMENT_WSTR = WIN32_WSTR_FROM_CONST_LITERAL(L"comment");
 
 bool
 ConfigTryParseFile(_In_  const struct Win32WStr *filePathWStr,
