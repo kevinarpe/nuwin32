@@ -43,47 +43,46 @@ enum {
 };
 
 // TODO: Add new resize window shortcuts: Ctrl+Alt+Shift+Left/Right/Up/Down
-// TODO: win32 api size grip control: WC_SCROLLBARW: SBS_SIZEGRIP | SBS_SIZEBOXBOTTOMRIGHTALIGN
-//       reposition it manually via SetWindowPos during WM_SIZE using GetSystemMetrics(SM_CXVSCROLL) and GetSystemMetrics(SM_CYHSCROLL) for its dimensions.
 
 // Ref: https://stackoverflow.com/a/37272350/257299
 // Ref: https://devblogs.microsoft.com/oldnewthing/20041214-00/?p=37013
 // Ref: https://learn.microsoft.com/en-us/cpp/mfc/tn020-id-naming-and-numbering-conventions?view=msvc-170
-const size_t IDC_LISTVIEW      = 100;
-const size_t IDC_RICHEDIT      = 101;
-const size_t IDC_BUTTON_OK     = 102;
-const size_t IDC_BUTTON_CANCEL = 103;
+const UINT IDC_LISTVIEW      = 100;
+const UINT IDC_RICHEDIT      = 101;
+const UINT IDC_BUTTON_OK     = 102;
+const UINT IDC_BUTTON_CANCEL = 103;
+const UINT IDC_SIZE_GRIP     = 104;
 
-const size_t ID_SUBCLASS_LISTVIEW = 1;
+const UINT ID_SUBCLASS_LISTVIEW = 1;
 
-const size_t IDM_ACCEL_ESCAPE = 200;
-const size_t IDM_ACCEL_RETURN = 201;
-const size_t IDM_ACCEL_CTRL_C = 202;
-const size_t IDM_ACCEL_EXIT   = 203;
+const UINT IDM_ACCEL_ESCAPE = 200;
+const UINT IDM_ACCEL_RETURN = 201;
+const UINT IDM_ACCEL_CTRL_C = 202;
+const UINT IDM_ACCEL_EXIT   = 203;
 
-const size_t IDM_POPUP_MENU_COPY_USERNAME               = 300;
+const UINT IDM_POPUP_MENU_COPY_USERNAME                      = 300;
 const struct Win32MenuItemData POPUP_MENU_ITEM_COPY_USERNAME = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"Copy &username\tCtrl+C"),
     .isTopLevel = false,
 };
-const size_t IDM_POPUP_MENU_COPY_PASSWORD               = 301;
+const UINT IDM_POPUP_MENU_COPY_PASSWORD                      = 301;
 const struct Win32MenuItemData POPUP_MENU_ITEM_COPY_PASSWORD = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"Copy &password\tEnter"),
     .isTopLevel = false,
 };
 
-const size_t IDM_SYSTEM_MENU_ABOUT = 400;
+const UINT IDM_SYSTEM_MENU_ABOUT = 400;
 
 const struct Win32MenuItemData MENU_ITEM_TOP_LEVEL_FILE          = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"&File"),
     .isTopLevel = true,
 };
-const size_t IDM_MENU_FILE_OPEN_JSON_CONFIG                 = 500;
+const UINT IDM_MENU_FILE_OPEN_JSON_CONFIG                        = 500;
 const struct Win32MenuItemData MENU_ITEM_FILE_OPEN_JSON_CONFIG   = {
-    .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"&Open JSON config"),
+    .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"&Open JSON config..."),
     .isTopLevel = false,
 };
-const size_t IDM_MENU_FILE_EXIT                             = 501;
+const UINT IDM_MENU_FILE_EXIT                                    = 501;
 const struct Win32MenuItemData MENU_ITEM_FILE_EXIT               = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"E&xit\tAlt+F4"),
     .isTopLevel = false,
@@ -93,12 +92,12 @@ const struct Win32MenuItemData MENU_ITEM_TOP_LEVEL_EDIT          = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"&Edit"),
     .isTopLevel = true,
 };
-const size_t IDM_MENU_EDIT_COPY_USERNAME                    = 600;
+const UINT IDM_MENU_EDIT_COPY_USERNAME                           = 600;
 const struct Win32MenuItemData MENU_ITEM_COPY_USERNAME           = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"Copy &username\tCtrl+C"),
     .isTopLevel = false,
 };
-const size_t IDM_MENU_EDIT_COPY_PASSWORD                    = 601;
+const UINT IDM_MENU_EDIT_COPY_PASSWORD                           = 601;
 const struct Win32MenuItemData MENU_ITEM_COPY_PASSWORD           = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"Copy &password\tEnter"),
     .isTopLevel = false,
@@ -108,7 +107,7 @@ const struct Win32MenuItemData MENU_ITEM_TOP_LEVEL_WINDOW        = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"&Window"),
     .isTopLevel = true,
 };
-const size_t IDM_MENU_WINDOW_HIDE                           = 700;
+const UINT IDM_MENU_WINDOW_HIDE                                  = 700;
 const struct Win32MenuItemData MENU_ITEM_WINDOW_HIDE             = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"&Hide\tEscape"),
     .isTopLevel = false,
@@ -118,12 +117,12 @@ const struct Win32MenuItemData MENU_ITEM_TOP_LEVEL_HELP          = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"&Help"),
     .isTopLevel = true,
 };
-const size_t IDM_MENU_HELP_KEYBOARD_SHORTCUTS               = 800;
+const UINT IDM_MENU_HELP_KEYBOARD_SHORTCUTS                      = 800;
 const struct Win32MenuItemData MENU_ITEM_HELP_KEYBOARD_SHORTCUTS = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"&Keyboard shortcuts..."),
     .isTopLevel = false,
 };
-const size_t IDM_MENU_HELP_ABOUT                            = 900;
+const UINT IDM_MENU_HELP_ABOUT                                   = 900;
 const struct Win32MenuItemData MENU_ITEM_HELP_ABOUT              = {
     .wstr       = WIN32_WSTR_FROM_CONST_LITERAL(L"&About..."),
     .isTopLevel = false,
@@ -159,11 +158,11 @@ struct LayoutConfig
 
 struct MenuBar
 {
-    HMENU hMenuBar;
-    HMENU hFileMenu;
-    HMENU hEditMenu;
-    HMENU hWindowMenu;
-    HMENU hHelpMenu;
+    HMENU menuBarHMenu;
+    HMENU fileMenuHMenu;
+    HMENU editMenuHMenu;
+    HMENU windowMenuHMenu;
+    HMENU helpMenuHMenu;
 };
 
 struct Layout
@@ -173,11 +172,9 @@ struct Layout
     CREATESTRUCTW           createStruct;
     struct Win32DPI         dpi;
     // Ex: 5 * 144 / 96 = 7.5 -> 8
-    UINT                    scaledSpacing;
+    LONG                    scaledSpacing;
     // Ex: 128 * (144 / 96) = 192
     SIZE                    listViewScaledMinSize;
-    LONG                    menuCheckmarkScaledWidth;
-    LONG                    menuItemScaledVerticalMargin;
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/ns-wingdi-logfontw
     LOGFONTW                logicalFont;
     HFONT                   hFont;
@@ -196,26 +193,29 @@ struct Layout
     struct RECTEx           labelTipRectEx;
     struct RECTEx           buttonOkRectEx;
     struct RECTEx           buttonCancelRectEx;
+    struct RECTEx           sizeGripRectEx;
 };
 
 struct Window
 {
-    struct Win32WStr configFilePathWStr;
-    struct Config    config;
-    bool             isInitDone;
-    HACCEL           hAccel;
-    struct MenuBar   menuBar;
-    struct Layout    layout;
-    HWND             hWnd;
-    HWND             hStaticDesc;
-    HWND             hListView;
-    HWND             hStaticTip;
-    HWND             hButtonOk;
-    HWND             hButtonCancel;
-    HHOOK            hHookLowLevelKeyboard;
-    HMENU            hPopupMenu;
+    struct Win32WStr          configFilePathWStr;
+    struct Config             config;
+    bool                      isInitDone;
+    HACCEL                    hAccel;
+    struct MenuBar            menuBar;
+    struct Win32MenuOwnerDraw menuOwnerDraw;
+    struct Layout             layout;
+    HWND                      hWnd;
+    HWND                      staticDescHWnd;
+    HWND                      listViewHWnd;
+    HWND                      staticTipHWnd;
+    HWND                      buttonOkHWnd;
+    HWND                      buttonCancelHWnd;
+    HWND                      sizeGrepHWnd;
+    HHOOK                     lowLevelKeyboardHHook;
+    HMENU                     listViewPopupHMenu;
     // @Nullable
-    HANDLE           nullableOpenJsonConfigHThread;
+    HANDLE                    nullableOpenJsonConfigHThread;
 };
 
 // Used by Set/GetWindowLongPtrW(...)
@@ -251,33 +251,6 @@ WindowLayoutPreInit(_In_ const HWND hWnd)
 
     Win32DPIGet(&layout->dpi,  // _Inout_ struct Win32DPI *dpi
                 hWnd);         // _In_    const HWND       hWnd
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsystemmetrics
-    // "The width of the default menu check-mark bitmap, in pixels."
-    // Ex: 21
-    const int menuCheckmarkWidth = GetSystemMetrics(SM_CXMENUCHECK);  // [in] int nIndex
-    if (0 == menuCheckmarkWidth)
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,                                     // _In_ FILE          *stream
-                                      L"0 == GetSystemMetrics(SM_CXMENUCHECK)");  // _In_ const wchar_t *msg
-    }
-
-    layout->menuCheckmarkScaledWidth = MulDiv(menuCheckmarkWidth,  // [in] int nNumber
-                                              layout->dpi.dpi,     // [in] int nNumerator
-                                              WIN32_DEFAULT_DPI);  // [in] int nDenominator
-
-    // "The height of a single-line menu bar, in pixels."
-    // Ex: 28
-    const int menuItemHeight = GetSystemMetrics(SM_CYMENU);  // [in] int nIndex
-    // "The height of the default menu check-mark bitmap, in pixels."
-    // Ex: 21
-    const int menuCheckmarkHeight = GetSystemMetrics(SM_CYMENUCHECK);  // [in] int nIndex
-
-    const int menuItemVerticalMargin = menuItemHeight - menuCheckmarkHeight;
-
-    layout->menuItemScaledVerticalMargin = MulDiv(menuItemVerticalMargin,  // [in] int nNumber
-                                                  layout->dpi.dpi,     // [in] int nNumerator
-                                                  WIN32_DEFAULT_DPI);  // [in] int nDenominator
 
     // This is an (in)famous font size formula from Microsoft.
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-muldiv
@@ -323,6 +296,11 @@ WindowLayoutPreInit(_In_ const HWND hWnd)
             L"CreateFontIndirectW(lfHeight:%ld, lfFaceName[%ls])",          // _In_ const wchar_t *format
             layout->logicalFont.lfHeight, layout->logicalFont.lfFaceName);  // ...
     }
+
+    Win32MenuOwnerDrawInit(hWnd,                        // _In_  const HWND                 hWnd
+                           &layout->dpi,                // _In_  const struct Win32DPI     *dpi
+                           layout->hFont,               // _In_  HFONT                      hFont
+                           &global.win.menuOwnerDraw);  // _Out_ struct Win32MenuOwnerDraw *ownerDraw
 }
 
 void
@@ -440,8 +418,12 @@ WindowLayoutInit(_In_ const HWND     hWnd,
                                       L"ReleaseDC(hWnd, hDC)");  // _In_ const wchar_t *msg
     }
 
+    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsystemmetrics
+    const int vertScrollBarWidth   = GetSystemMetrics(SM_CYHSCROLL);
+    const int horizScrollBarHeight = GetSystemMetrics(SM_CXVSCROLL);
+
     // Ex: 5 * 144 / 96 -> 7.5 -> 8
-    const size_t sp = layout->scaledSpacing;
+    const LONG sp = layout->scaledSpacing;
 
     // Ex: 555
     const LONG minWidthWithoutEdgeSpacing =
@@ -450,14 +432,14 @@ WindowLayoutInit(_In_ const HWND     hWnd,
                 max(layout->listViewScaledMinSize.cx,
                     labelDescTextSize.cx),
                 labelTipTextSize.cx),
-            buttonWidth + sp + sp + buttonWidth);
+            vertScrollBarWidth + sp + buttonWidth + sp + sp + buttonWidth + sp + vertScrollBarWidth);
 
     // Ex: 565
     const LONG width = sp + minWidthWithoutEdgeSpacing + sp;
 
     // Ex: 405
     const LONG height = sp + labelDescTextSize.cy + sp + layout->listViewScaledMinSize.cy
-                      + sp + labelTipTextSize.cy + sp + buttonHeight + sp;
+                      + sp + labelTipTextSize.cy + sp + max(buttonHeight, horizScrollBarHeight) + sp;
 
     Win32MonitorGetInfoForPrimary(&layout->primaryMonitorInfo);  // _Out_ struct Win32MonitorInfo *info
 
@@ -467,7 +449,7 @@ WindowLayoutInit(_In_ const HWND     hWnd,
     const LONG primaryMonitorHeight = Win32RectGetHeight(layout->primaryMonitorInfo.monitorInfo.rcWork);  // _In_ const RECT r
 
     // Ex: 229
-    const LONG left = (primaryMonitorWidth - width) / 2;
+    const LONG left = (primaryMonitorWidth  - width ) / 2;
     // Ex: 181
     const LONG top  = (primaryMonitorHeight - height) / 2;
 
@@ -514,84 +496,23 @@ WindowLayoutInit(_In_ const HWND     hWnd,
                                    .bottom = layout->listViewRectEx.r.bottom + sp + labelTipTextSize.cy });  // _In_ const RECT r
 
     layout->buttonOkRectEx =
-        Win32RectCreateEx((RECT) { .left   = layout->labelDescRectEx.r.left,
+        Win32RectCreateEx((RECT) { .left   = layout->labelDescRectEx.r.left + vertScrollBarWidth + sp,
                                    .top    = layout->labelTipRectEx.r.bottom + sp,
-                                   .right  = layout->labelDescRectEx.r.left + buttonWidth,
+                                   .right  = layout->labelDescRectEx.r.left + vertScrollBarWidth + sp + buttonWidth,
                                    .bottom = layout->labelTipRectEx.r.bottom + sp + buttonHeight });  // _In_ const RECT r
 
     layout->buttonCancelRectEx =
-        Win32RectCreateEx((RECT) { .left   = layout->listViewRectEx.r.right - buttonWidth,
+        Win32RectCreateEx((RECT) { .left   = layout->listViewRectEx.r.right - vertScrollBarWidth - sp - buttonWidth,
                                    .top    = layout->labelTipRectEx.r.bottom + sp,
-                                   .right  = layout->listViewRectEx.r.right,
+                                   .right  = layout->listViewRectEx.r.right - vertScrollBarWidth - sp,
                                    .bottom = layout->labelTipRectEx.r.bottom + sp + buttonHeight });  // _In_ const RECT r
+
+    layout->sizeGripRectEx =
+        Win32RectCreateEx((RECT) { .left   = width  - vertScrollBarWidth,
+                                   .top    = height - horizScrollBarHeight,
+                                   .right  = width,
+                                   .bottom = height });  // _In_ const RECT r
     WIN32_DEBUG_BREAKPOINT;
-}
-
-void
-ListViewSubclassProc_WM_RBUTTONDOWN_WM_MOUSEMOVE(__attribute__((unused))
-                                                 _In_    const WPARAM   wParam,
-                                                 __attribute__((unused))
-                                                 _In_    const LPARAM   lParam,
-                                                 _Inout_ struct Window *win)
-{
-    // "lParam
-    //  The low-order word specifies the horizontal position of the cursor, in screen coordinates, at the time of the mouse click.
-    //  The high-order word specifies the vertical position of the cursor, in screen coordinates, at the time of the mouse click."
-    // These are "client" (widget) coordinates, where 0,0 is top left in win->hListView.
-    // This does not work due to undocumented bug.
-    // Ref: https://stackoverflow.com/a/64503734/257299
-//    const LONG xMouseClientPos = GET_X_LPARAM(lParam);
-//    const LONG yMouseClientPos = GET_Y_LPARAM(lParam);
-
-    const DWORD messagePos = GetMessagePos();
-    const POINTS messagePointShort = MAKEPOINTS(messagePos);
-
-    LVHITTESTINFO info = {0};
-    // "The position to hit test, in client coordinates."
-    info.pt = (POINT) { .x = (LONG) messagePointShort.x,
-                        .y = (LONG) messagePointShort.y };
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessage
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lvm-hittest
-    // "Returns the index of the item at the specified position, if any, or -1 otherwise."
-    const LRESULT indexUnderMouse =
-        SendMessage(
-            win->hListView,   // [in] HWND   hWnd
-            LVM_HITTEST,      // [in] UINT   Msg
-            // "Must be 0."
-            (WPARAM) 0,       // [in] WPARAM wParam
-            // "Pointer to an LVHITTESTINFO structure that contains the position
-            //  to hit test and receives information about the results of the hit test."
-            (LPARAM) &info);  // [in] LPARAM lParam
-
-    if (-1 == indexUnderMouse)
-    {
-        return;
-    }
-
-    LVITEMW item = {0};
-    item.mask  = LVIF_STATE;
-    item.iItem = indexUnderMouse;
-    item.state = LVIS_SELECTED;
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessage
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lvm-setitem
-    const LRESULT setItemResult =
-        SendMessage(
-            win->hListView,   // [in] HWND   hWnd
-            LVM_SETITEM,      // [in] UINT   Msg
-            // "Must be zero."
-            (WPARAM) 0,       // [in] WPARAM wParam
-            // "Pointer to an LVITEM structure that contains the new item attributes."
-            (LPARAM) &item);  // [in] LPARAM lParam
-
-    if (FALSE == setItemResult)
-    {
-        Win32LastErrorFPrintFWThenAbort(stderr,            // _In_ FILE          *stream
-                                                           // _In_ const wchar_t *format
-                                        L"SendMessage(win->hListView, LVM_SETITEM, (WPARAM) 0, (LPARAM) (LVITEMW) { .mask = LVIF_STATE, .iItem = indexUnderMouse:%d, .state = LVIS_SELECTED }",
-                                        indexUnderMouse);  // _In_ ...
-    }
 }
 
 // Ref: https://learn.microsoft.com/en-us/windows/win32/menurc/wm-contextmenu
@@ -601,103 +522,109 @@ ListViewSubclassProc_WM_CONTEXTMENU(__attribute__((unused))
                                     _In_    const LPARAM   lParam,
                                     _Inout_ struct Window *win)
 {
+    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessage
+    // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lvm-getnextitem
+    // "Returns the index of the next item if successful, or -1 otherwise."
+    const LRESULT selectedIndex =
+        SendMessage(
+            win->listViewHWnd,        // [in] HWND   hWnd,
+            LVM_GETNEXTITEM,          // [in] UINT   Msg,
+            // "Index of the item to begin the search with, or -1 to find the first item that matches the specified flags.
+            //  The specified item itself is excluded from the search."
+            (WPARAM) -1,              // [in] WPARAM wParam,
+            // "Specifies the relationship to the item specified in wParam."
+            (LPARAM) LVNI_SELECTED);  // [in] LPARAM lParam
+
+    const bool hasSelection = (-1 != selectedIndex);
+
     // "lParam
     //  The low-order word specifies the horizontal position of the cursor, in screen coordinates, at the time of the mouse click.
     //  The high-order word specifies the vertical position of the cursor, in screen coordinates, at the time of the mouse click."
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/windowsx/nf-windowsx-get_x_lparam
-    const LONG xMousePos = GET_X_LPARAM(lParam);
+    const LONG mouseScreenPosX = GET_X_LPARAM(lParam);
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/windowsx/nf-windowsx-get_y_lparam
-    const LONG yMousePos = GET_Y_LPARAM(lParam);
+    const LONG mouseScreenPosY = GET_Y_LPARAM(lParam);
 
-    POINT popupMenuPoint = {0};
+    POINT popupMenuScreenPoint = {0};
 
     // "If the context menu is generated from the keyboard for example, if the user types SHIFT+F10 then the x- and y-coordinates are -1
     //  and the application should display the context menu at the location of the current selection rather than at (xPos, yPos)."
-    // TL;DR: Context menu key was pushed (instead of right mouse button)
-    if (false == (-1 == xMousePos && -1 == yMousePos))
+    if (-1 != mouseScreenPosX && -1 != mouseScreenPosY)
     {
-        popupMenuPoint.x = xMousePos;
-        popupMenuPoint.y = yMousePos;
+        popupMenuScreenPoint.x = mouseScreenPosX;
+        popupMenuScreenPoint.y = mouseScreenPosY;
     }
-    else
+    else  // Context menu key was pushed (instead of right mouse button)
     {
-        // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessage
-        // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lvm-getnextitem
-        // "Returns the index of the next item if successful, or -1 otherwise."
-        const LRESULT selectedIndex =
-            SendMessage(
-                win->hListView,           // [in] HWND   hWnd,
-                LVM_GETNEXTITEM,          // [in] UINT   Msg,
-                // "Index of the item to begin the search with, or -1 to find the first item that matches the specified flags.
-                //  The specified item itself is excluded from the search."
-                (WPARAM) -1,              // [in] WPARAM wParam,
-                // "Specifies the relationship to the item specified in wParam."
-                (LPARAM) LVNI_SELECTED);  // [in] LPARAM lParam
+        // Explicit: Use a separate local var to carefully separate list-view from screen points.
+        POINT popupMenuListViewPoint = {0};
 
-        if (-1 == selectedIndex)
+        if (false == hasSelection)
         {
-// TODO: Why does this return -1?
-            return;
+            popupMenuListViewPoint.x = 50;  // arbitrary
+            popupMenuListViewPoint.y = 50;  // arbitrary
+        }
+        else {
+            RECT rect = {0};
+            // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lb-getitemrect
+            // "If an error occurs, the return value is LB_ERR."
+            const LRESULT lResult =
+                SendMessage(
+                    win->listViewHWnd,       // [in] HWND   hWnd
+                    LVM_GETITEMRECT,         // [in] UINT   Msg
+                    // "Index of the list-view item."
+                    (WPARAM) selectedIndex,  // [in] WPARAM wParam
+                    // "Pointer to a RECT structure that receives the bounding rectangle.
+                    //  When the message is sent, the left member of this structure is used to specify
+                    //  the portion of the list-view item from which to retrieve the bounding rectangle."
+                    (LPARAM) &rect);         // [in] LPARAM lParam
+
+            if (LB_ERR == lResult)
+            {
+                Win32LastErrorFPrintFWThenAbort(
+                    stderr,          // _In_ FILE *stream
+                    L"LB_ERR == SendMessage(win->listViewHWnd, LB_GETITEMRECT, selectedIndex:%ld, &rect)",  // _In_ const wchar_t *format
+                    selectedIndex);  // ...
+            }
+
+            popupMenuListViewPoint.x = rect.left + 50;  // arbitrary
+            popupMenuListViewPoint.y = rect.top + ((rect.bottom - rect.top) * 2 / 3);  // arbitrary
         }
 
-        RECT rect = {0};
-        // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lb-getitemrect
-        // "If an error occurs, the return value is LB_ERR."
-        const LRESULT lResult =
-            SendMessage(
-                win->hListView,          // [in] HWND   hWnd
-                LVM_GETITEMRECT,         // [in] UINT   Msg
-                // "Index of the list-view item."
-                (WPARAM) selectedIndex,  // [in] WPARAM wParam
-                // "Pointer to a RECT structure that receives the bounding rectangle.
-                //  When the message is sent, the left member of this structure is used to specify
-                //  the portion of the list-view item from which to retrieve the bounding rectangle."
-                (LPARAM) &rect);         // [in] LPARAM lParam
+        popupMenuScreenPoint = popupMenuListViewPoint;
 
-        if (FALSE == lResult)
-        {
-            Win32LastErrorFPrintFWThenAbort(
-                stderr,          // _In_ FILE *stream
-                L"FALSE == SendMessage(win->hListView, LB_GETITEMRECT, selectedIndex:%ld, &rect)",  // _In_ const wchar_t *format
-                selectedIndex);  // ...
-        }
-
-        popupMenuPoint.x = rect.left + (2 * win->layout.scaledSpacing);
-        popupMenuPoint.y = rect.bottom - MulDiv(1,                         // [in] int nNumber
-                                                win->layout.dpi.dpi,       // [in] int nNumerator
-                                                USER_DEFAULT_SCREEN_DPI);  // [in] int nDenominator
         // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-clienttoscreen
-        if (FALSE == ClientToScreen(win->hListView,    // [in]      HWND    hWnd
-                                    &popupMenuPoint))  // [in, out] LPPOINT lpPoint
+        if (0 == ClientToScreen(win->listViewHWnd,       // [in]      HWND    hWnd
+                                &popupMenuScreenPoint))  // [in, out] LPPOINT lpPoint
         {
             Win32LastErrorFPrintFWThenAbort(
-                stderr,                           // _In_ FILE *stream
-                L"FALSE == ClientToScreen(win->hListView, &popupMenuPoint:%ld,%ld)",  // _In_ const wchar_t *format
-            popupMenuPoint.x, popupMenuPoint.y);  // ...
+                stderr,                                           // _In_ FILE *stream
+                L"0 == ClientToScreen(win->listViewHWnd, &popupMenuScreenPoint{.x=%ld, .y=%ld})",  // _In_ const wchar_t *format
+                popupMenuScreenPoint.x, popupMenuScreenPoint.y);  // ...
         }
     }
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-trackpopupmenuex
-    if (FALSE == TrackPopupMenuEx(win->hPopupMenu,       // [in]           HMENU       hMenu
-                                  (UINT) (                 // [in]           UINT        uFlags
-                                      TPM_LEFTALIGN        // "Positions the shortcut menu so that its left side is aligned
-                                                           //  with the coordinate specified by the x parameter."
-                                      | TPM_TOPALIGN       // "Positions the shortcut menu so that its top side is aligned
-                                                           //  with the coordinate specified by the y parameter."
-                                      | TPM_RIGHTBUTTON    // "The user can select menu items with both the left and right mouse buttons."
-                                      | TPM_NOANIMATION),  // "Displays menu without animation."
-                                  // "The horizontal location of the shortcut menu, in screen coordinates."
-                                  (int) popupMenuPoint.x,  // [in]           int         x
-                                  // "The vertical location of the shortcut menu, in screen coordinates."
-                                  (int) popupMenuPoint.y,  // [in]           int         y
-                                  // "A handle to the window that owns the shortcut menu.
-                                  //  This window receives all messages from the menu.
-                                  //  The window does not receive a WM_COMMAND message from the menu until the function returns."
-                                  win->hListView,          // [in]           HWND        hwnd
-                                  NULL))                   // [in, optional] LPTPMPARAMS lptpm
+    if (0 == TrackPopupMenuEx(win->listViewPopupHMenu,       // [in]           HMENU       hMenu
+                              (UINT) (                       // [in]           UINT        uFlags
+                                  TPM_LEFTALIGN         // "Positions the shortcut menu so that its left side is aligned
+                                                        //  with the coordinate specified by the x parameter."
+                                  | TPM_TOPALIGN        // "Positions the shortcut menu so that its top side is aligned
+                                                        //  with the coordinate specified by the y parameter."
+                                  | TPM_RIGHTBUTTON     // "The user can select menu items with both the left and right mouse buttons."
+                                  | TPM_NOANIMATION),   // "Displays menu without animation."
+                              // "The horizontal location of the shortcut menu, in screen coordinates."
+                              (int) popupMenuScreenPoint.x,  // [in]           int         x
+                              // "The vertical location of the shortcut menu, in screen coordinates."
+                              (int) popupMenuScreenPoint.y,  // [in]           int         y
+                              // "A handle to the window that owns the shortcut menu.
+                              //  This window receives all messages from the menu.
+                              //  The window does not receive a WM_COMMAND message from the menu until the function returns."
+                              win->listViewHWnd,             // [in]           HWND        hwnd
+                              NULL))                         // [in, optional] LPTPMPARAMS lptpm
     {
-        Win32LastErrorFPutWSThenAbort(stderr,                                          // _In_ FILE          *stream
-                                      L"FALSE == TrackPopupMenuEx(hPopupMenu, ...)");  // _In_ const wchar_t *msg
+        Win32LastErrorFPutWSThenAbort(stderr,                                              // _In_ FILE          *stream
+                                      L"0 == TrackPopupMenuEx(listViewPopupHMenu, ...)");  // _In_ const wchar_t *msg
     }
 }
 
@@ -719,50 +646,14 @@ ListViewSubclassProc_WM_MEASUREITEM_Try(__attribute__((unused))
         return false;
     }
 
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdc
-    HDC hDC = GetDC(win->hWnd);  // [in] HWND hWnd
-    if (NULL == hDC)
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,           // _In_ FILE          *stream
-                                      L"GetDC(hWnd)");  // _In_ const wchar_t *msg
-    }
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-selectobject
-    HFONT hPrevFont = (HFONT) SelectObject(hDC,                           // [in] HDC      hdc
-                                           (HGDIOBJ) win->layout.hFont);  // [in] HGDIOBJ h
-    if (NULL == hPrevFont || HGDI_ERROR == hPrevFont)
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,                                                       // _In_ FILE          *stream
-                                      L"NULL|HGDI_ERROR == SelectObject(hDC, win->layout.hFont)");  // _In_ const wchar_t *msg
-    }
-
     const struct Win32MenuItemData *menuItemData = (const struct Win32MenuItemData *) measureItem->itemData;
 
-    const SIZE size =
-        Win32TextCalcSize(hDC,                    // _In_ HDC                     hDC
-                          &menuItemData->wstr,    // _In_ const struct Win32WStr *wstr
-                          (UINT) (                // _In_ UINT                    drawTextFormat
-                              DT_SINGLELINE
-                              | DT_EXPANDTABS));
-
-    measureItem->itemWidth = size.cx;
-    if (false == menuItemData->isTopLevel)
-    {
-        measureItem->itemWidth += win->layout.menuCheckmarkScaledWidth;
-    }
-
-    measureItem->itemHeight = size.cy + win->layout.menuItemScaledVerticalMargin;
-// TODO: If top-level, do we need to cap @ GetSystemMetrics(SM_CYMENU)?
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-releasedc
-    if (0 == ReleaseDC(win->hWnd,  // [in] HWND hWnd
-                       hDC))       // [in] HDC  hDC
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,                    // _In_ FILE          *stream
-                                      L"ReleaseDC(hWnd, hDC)");  // _In_ const wchar_t *msg
-    }
-
-    return true;
+    const bool b =
+        Win32MenuOwnerDrawTryMeasureItem(&win->menuOwnerDraw,       // _In_    const struct Win32MenuOwnerDraw *ownerDraw
+                                         &menuItemData->wstr,       // _In_    const struct Win32WStr          *menuItemTextWStr
+                                         menuItemData->isTopLevel,  // _In_    const bool                       isTopLevelMenuItem
+                                         measureItem);              // _Inout_ MEASUREITEMSTRUCT               *measureItem
+    return b;
 }
 
 // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/wm-drawitem
@@ -785,99 +676,12 @@ ListViewSubclassProc_WM_DRAWITEM_Try(__attribute__((unused))
 
     const struct Win32MenuItemData *menuItemData = (const struct Win32MenuItemData *) drawItem->itemData;
 
-    const bool isDisabledAndGrayed = (0 != (drawItem->itemState & ODS_DISABLED))
-                                  && (0 != (drawItem->itemState & ODS_GRAYED));
-
-    const bool isSelectedOrMouseOver = 0 != (drawItem->itemState & (ODS_SELECTED | ODS_HOTLIGHT));
-
-    const int bgSysColorIndex = isSelectedOrMouseOver
-        ? (menuItemData->isTopLevel ? COLOR_MENUHILIGHT : COLOR_HIGHLIGHT)
-        : (menuItemData->isTopLevel ? COLOR_MENUBAR : COLOR_MENU);
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolorbrush
-    // Ref(nIndex): https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor
-// TODO: Cache this value in struct Layout
-    HBRUSH hBrush = GetSysColorBrush(bgSysColorIndex);  // [in] int nIndex
-    if (NULL == hBrush)
-    {
-        Win32LastErrorFPrintFWThenAbort(stderr,                                   // _In_ FILE          *stream
-                                        L"GetSysColorBrush(bgSysColorIndex:%d)",  // _In_ const wchar_t *format
-                                        bgSysColorIndex);                         // _In_ ...
-    }
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-fillrect
-    if (0 == FillRect(drawItem->hDC,      // [in] HDC         hDC
-                      &drawItem->rcItem,  // [in] const RECT *lprc
-                      hBrush))            // [in] HBRUSH      hbr
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,                            // _In_ FILE          *stream
-                                      L"FillRect(drawItem->hDC, ...)");  // _In_ const wchar_t *msg
-    }
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-setbkmode
-    if (0 == SetBkMode(drawItem->hDC,  // [in] HDC hdc
-                       // "Background is *NOT* filled with the current background color before the text is drawn."
-                       TRANSPARENT))   // [in] int mode
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,                                     // _In_ FILE          *stream
-                                      L"SetBkMode(drawItem->hDC, TRANSPARENT)");  // _In_ const wchar_t *msg
-    }
-
-    const int textSysColorIndex =
-        isDisabledAndGrayed ? COLOR_GRAYTEXT : isSelectedOrMouseOver ? COLOR_HIGHLIGHTTEXT : COLOR_MENUTEXT;
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor
-    const COLORREF textSysColor = GetSysColor(textSysColorIndex);  // [in] int nIndex
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-settextcolor
-    if (CLR_INVALID == SetTextColor(drawItem->hDC,  // [in] HDC      hdc
-                                    textSysColor))  // [in] COLORREF color
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,                                                        // _In_ FILE          *stream
-                                      L"CLR_INVALID == SetTextColor(drawItem->hDC, textSysColor)");  // _In_ const wchar_t *msg
-    }
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-selectobject
-    HFONT hPrevFont = (HFONT) SelectObject(drawItem->hDC,                 // [in] HDC      hdc
-                                           (HGDIOBJ) win->layout.hFont);  // [in] HGDIOBJ h
-    if (NULL == hPrevFont || HGDI_ERROR == hPrevFont)
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,                                                                 // _In_ FILE          *stream
-                                      L"NULL|HGDI_ERROR == SelectObject(drawItem->hDC, win->layout.hFont)");  // _In_ const wchar_t *msg
-    }
-
-    RECT rcText = drawItem->rcItem;
-    if (false == menuItemData->isTopLevel)
-    {
-        rcText.left += win->layout.menuCheckmarkScaledWidth;
-    }
-
-    const UINT drawTextFormat = DT_SINGLELINE
-                              | DT_EXPANDTABS
-                              | DT_VCENTER
-                              | (menuItemData->isTopLevel ? DT_CENTER : DT_LEFT);
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-drawtextw
-    if (0 == DrawTextW(drawItem->hDC,           // [in]      HDC     hdc
-                       menuItemData->wstr.arr,  // [in, out] LPCWSTR lpchText
-                       menuItemData->wstr.len,  // [in]      int     cchText
-                       &rcText,                 // [in, out] LPRECT  lprc
-                       drawTextFormat))         // [in]      UINT    format
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,                                  // _In_ FILE          *stream
-                                      L"0 == DrawTextW(drawItem->hDC, ...)");  // _In_ const wchar_t *msg
-    }
-
-    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-selectobject
-    HFONT hPrevFont2 = (HFONT) SelectObject(drawItem->hDC,        // [in] HDC      hdc
-                                           (HGDIOBJ) hPrevFont);  // [in] HGDIOBJ h
-    if (NULL == hPrevFont2 || HGDI_ERROR == hPrevFont2)
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,                                                         // _In_ FILE          *stream
-                                      L"NULL|HGDI_ERROR == SelectObject(drawItem->hDC, hPrevFont)");  // _In_ const wchar_t *msg
-    }
-
-    return true;
+    const bool b =
+        Win32MenuOwnerDrawTryDrawItem(&win->menuOwnerDraw,       // _In_ const struct Win32MenuOwnerDraw *ownerDraw
+                                      &menuItemData->wstr,       // _In_ const struct Win32WStr          *menuItemTextWStr
+                                      menuItemData->isTopLevel,  // _In_ const bool                       isTopLevelMenuItem
+                                      drawItem);                 // _In_ const DRAWITEMSTRUCT            *drawItem
+    return b;
 }
 
 enum ECopyFailIfNoSelectedIndex
@@ -899,7 +703,7 @@ TryGetConfigEntryForSelectedListViewItem(_In_ const struct Window               
     // "In a single-selection list box, the return value is the zero-based index of the currently selected item.
     //  If there is no selection, the return value is LB_ERR."
     const LRESULT selectedIndex =
-        SendMessage(win->hListView,           // [in] HWND   hWnd
+        SendMessage(win->listViewHWnd,        // [in] HWND   hWnd
                     // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lb-getcursel
                     LVM_GETNEXTITEM,          // [in] UINT   Msg
                     // "Index of the item to begin the search with, or -1 to find the first item that matches the specified flags.
@@ -915,7 +719,7 @@ TryGetConfigEntryForSelectedListViewItem(_In_ const struct Window               
             Win32LastErrorFPutWSThenAbort(
                 stderr,  // _In_ FILE          *stream
                          // _In_ const wchar_t *msg
-                L"TryGetConfigEntryForSelectedListViewItem: -1 == SendMessage(win->hListView, LVM_GETNEXTITEM, (WPARAM) -1, (LPARAM) LVNI_SELECTED)");
+                L"TryGetConfigEntryForSelectedListViewItem: -1 == SendMessage(win->listViewHWnd, LVM_GETNEXTITEM, (WPARAM) -1, (LPARAM) LVNI_SELECTED)");
         }
         return NULL;
     }
@@ -1005,38 +809,6 @@ ListViewSubclassProc(_In_    HWND            hWnd,
                       hWnd, uMsg, Win32MsgToTextW(uMsg), wParam, lParam, uIdSubclass, dwRefData);
     switch (uMsg)
     {
-        // Ref: https://learn.microsoft.com/en-us/windows/win32/inputdev/wm-rbuttondown
-        case WM_RBUTTONDOWN:
-        {
-            global.isRightMouseButtonDown = true;
-            ListViewSubclassProc_WM_RBUTTONDOWN_WM_MOUSEMOVE(wParam,  // _In_    const WPARAM   wParam
-                                                             lParam,  // _In_    const LPARAM   lParam
-                                                             win);    // _Inout_ struct Window *win
-            // "If an application processes this message, it should return zero."
-            // Intentional: Do not return zero.  Use 'break' to call DefSubclassProc() which will generate WM_CONTEXTMENU.
-            break;
-        }
-        // Ref: https://learn.microsoft.com/en-us/windows/win32/inputdev/wm-mousemove
-        case WM_MOUSEMOVE:
-        {
-            if (true == global.isRightMouseButtonDown)
-            {
-                ListViewSubclassProc_WM_RBUTTONDOWN_WM_MOUSEMOVE(wParam,  // _In_    const WPARAM   wParam
-                                                                 lParam,  // _In_    const LPARAM   lParam
-                                                                 win);    // _Inout_ struct Window *win
-            }
-            // "If an application processes this message, it should return zero."
-            // Intentional: Do not return zero.  Use 'break' to call DefSubclassProc() which will generate WM_CONTEXTMENU.
-            break;
-        }
-        // Ref: https://learn.microsoft.com/en-us/windows/win32/inputdev/wm-rbuttonup
-        case WM_RBUTTONUP:
-        {
-            global.isRightMouseButtonDown = false;
-            // "If an application processes this message, it should return zero."
-            // Intentional: Do not return zero.  Use 'break' to call DefSubclassProc() which will generate WM_CONTEXTMENU.
-            break;
-        }
         // Ref: https://learn.microsoft.com/en-us/windows/win32/menurc/wm-contextmenu
         case WM_CONTEXTMENU:
         {
@@ -1083,14 +855,14 @@ ListViewSubclassProc(_In_    HWND            hWnd,
         case WM_NCDESTROY:
         {
             // Ref: https://learn.microsoft.com/en-us/windows/win32/api/commctrl/nf-commctrl-removewindowsubclass
-            if (0 == RemoveWindowSubclass(win->hListView,         // [in] HWND         hWnd
+            if (0 == RemoveWindowSubclass(win->listViewHWnd,      // [in] HWND         hWnd
                                           &ListViewSubclassProc,  // [in] SUBCLASSPROC pfnSubclass
                                           ID_SUBCLASS_LISTVIEW))  // [in] UINT_PTR     uIdSubclass
             {
                 Win32LastErrorFPutWSThenAbort(
                     stderr,  // _In_ FILE          *stream
                              // _In_ const wchar_t *msg
-                    L"RemoveWindowSubclass(g_window.hListView, &ListViewSubclassProc, ID_SUBCLASS_LISTVIEW)");
+                    L"RemoveWindowSubclass(g_window.listViewHWnd, &ListViewSubclassProc, ID_SUBCLASS_LISTVIEW)");
             }
             // "If an application processes this message, it should return zero."
             return 0;
@@ -1325,23 +1097,23 @@ ReloadListViewItemsFromConfig(_In_ const struct Window *win)
     // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lvm-deleteallitems
     const LRESULT deleteAllItemsResult =
         SendMessage(
-            win->hListView,      // [in] HWND   hWnd
+            win->listViewHWnd,   // [in] HWND   hWnd
             LVM_DELETEALLITEMS,  // [in] UINT   Msg
             // "Must be zero."
-            0,          // [in] WPARAM wParam
+            0,                   // [in] WPARAM wParam
             // "Must be zero."
-            0);         // [in] LPARAM lParam
+            0);                  // [in] LPARAM lParam
 
     if (FALSE == deleteAllItemsResult)
     {
         Win32LastErrorFPutWSThenAbort(stderr,  // _In_ FILE          *stream
-                                      L"FALSE == SendMessage(win->hListView, LVM_DELETEALLITEMS, 0, 0)");  // _In_ const wchar_t *msg
+                                      L"FALSE == SendMessage(win->listViewHWnd, LVM_DELETEALLITEMS, 0, 0)");  // _In_ const wchar_t *msg
     }
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lvm-setitemcount
     const LRESULT setItemCountResult =
         SendMessage(
-            win->hListView,                           // [in] HWND   hWnd
+            win->listViewHWnd,                        // [in] HWND   hWnd
             LVM_SETITEMCOUNT,                         // [in] UINT   Msg
             // "Number of items that the list-view control will ultimately contain."
             (WPARAM) win->config.configEntryArr.len,  // [in] WPARAM wParam
@@ -1352,7 +1124,7 @@ ReloadListViewItemsFromConfig(_In_ const struct Window *win)
     {
         Win32LastErrorFPrintFWThenAbort(stderr,                           // _In_ FILE          *stream
                                                                           // _In_ const wchar_t *format
-                                        L"SendMessage(win->hListView, LVM_SETITEMCOUNT, (WPARAM) win->config.configEntryArr.len:%zu, 0)",
+                                        L"SendMessage(win->listViewHWnd, LVM_SETITEMCOUNT, (WPARAM) win->config.configEntryArr.len:%zu, 0)",
                                         win->config.configEntryArr.len);  // _In_ ...
     }
 
@@ -1370,10 +1142,10 @@ ReloadListViewItemsFromConfig(_In_ const struct Window *win)
         // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lvm-insertitem
         const LRESULT insertItemResult =
             SendMessage(
-                win->hListView,           // [in] HWND   hWnd
+                win->listViewHWnd,        // [in] HWND   hWnd
                 LVM_INSERTITEM,           // [in] UINT   Msg
                 // "Must be zero."
-                0,               // [in] WPARAM wParam
+                0,                        // [in] WPARAM wParam
                 // "Pointer to an LVITEM structure that specifies the attributes of the list-view item."
                 (LPARAM) &itemUsername);  // [in] LPARAM lParam
 
@@ -1381,7 +1153,7 @@ ReloadListViewItemsFromConfig(_In_ const struct Window *win)
         {
             Win32LastErrorFPrintFWThenAbort(stderr,                          // _In_ FILE          *stream
                                                                              // _In_ const wchar_t *format
-                                            L"SendMessage(win->hListView, LVM_INSERTITEM, 0, (LPARAM) &itemUsername:L\"%ls\")",
+                                            L"SendMessage(win->listViewHWnd, LVM_INSERTITEM, 0, (LPARAM) &itemUsername:L\"%ls\")",
                                             configEntry->usernameWStr.arr);  // _In_ ...
         }
 
@@ -1395,7 +1167,7 @@ ReloadListViewItemsFromConfig(_In_ const struct Window *win)
         // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/lvm-setitem
         const LRESULT setItemResult =
             SendMessage(
-                win->hListView,          // [in] HWND   hWnd
+                win->listViewHWnd,       // [in] HWND   hWnd
                 LVM_SETITEM,             // [in] UINT   Msg
                 // "Must be zero."
                 0,                       // [in] WPARAM wParam
@@ -1406,7 +1178,7 @@ ReloadListViewItemsFromConfig(_In_ const struct Window *win)
         {
             Win32LastErrorFPrintFWThenAbort(stderr,                         // _In_ FILE          *stream
                                                                             // _In_ const wchar_t *format
-                                            L"SendMessage(win->hListView, LVM_SETITEM, 0, (LPARAM) &itemComment:L\"%ls\")",
+                                            L"SendMessage(win->listViewHWnd, LVM_SETITEM, 0, (LPARAM) &itemComment:L\"%ls\")",
                                             configEntry->commentWStr.arr);  // _In_ ...
         }
         WIN32_DEBUG_BREAKPOINT;
@@ -1462,7 +1234,7 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
     }
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createwindowexw
-    win->hStaticDesc =
+    win->staticDescHWnd =
         CreateWindowExW(
             0,                                     // [in]           DWORD     dwExStyle
             // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/common-control-window-classes
@@ -1492,21 +1264,21 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
             createStruct->hInstance,               // [in, optional] HINSTANCE hInstance
             NULL);                                 // [in, optional] LPVOID    lpParam
 
-    if (NULL == win->hStaticDesc)
+    if (NULL == win->staticDescHWnd)
     {
         Win32LastErrorFPrintFWThenAbort(
-            stderr,       // _In_ FILE *stream
-            L"hStaticDesc: CreateWindowExW(lpClassName[%ls], ...)",  // _In_ const wchar_t *format
-            WC_STATICW);  // ...
+            stderr,                                                     // _In_ FILE *stream
+            L"staticDescHWnd: CreateWindowExW(lpClassName[%ls], ...)",  // _In_ const wchar_t *format
+            WC_STATICW);                                                // ...
     }
 
-    WIN32_DEBUG_LOGWF(stdout, L"INFO: hStaticDesc: %p\n", win->hStaticDesc);
+    WIN32_DEBUG_LOGWF(stdout, L"INFO: staticDescHWnd: %p\n", win->staticDescHWnd);
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessage
     // Ref: https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-setfont?redirectedfrom=MSDN
     // "This message does not return a value."
     SendMessage(
-        win->hStaticDesc,            // [in] HWND   hWnd
+        win->staticDescHWnd,         // [in] HWND   hWnd
         WM_SETFONT,                  // [in] UINT   Msg
         (WPARAM) win->layout.hFont,  // [in] WPARAM wParam
         // "The low-order word of lParam specifies whether the control should be redrawn immediately upon setting the font.
@@ -1516,7 +1288,7 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
             0));    // [in] WORD hiword
 
     // Before this function returns, the following window messages are received by wndproc: WM_PARENTNOTIFY
-    win->hListView =
+    win->listViewHWnd =
         CreateWindowExW(
             // Ref: https://learn.microsoft.com/en-us/windows/win32/winmsg/extended-window-styles
             // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/list-box-styles
@@ -1544,25 +1316,25 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
             win->layout.listViewRectEx.width,   // [in]           int       nWidth
             win->layout.listViewRectEx.height,  // [in]           int       nHeight
             hWnd,                               // [in, optional] HWND      hWndParent
-            (HMENU) IDC_LISTVIEW,               // [in, optional] HMENU     hMenu
+            (HMENU) (size_t) IDC_LISTVIEW,      // [in, optional] HMENU     hMenu
                                                 // "For a child window, hMenu specifies the child-window identifier, an integer value used by a dialog box control to notify its parent about events.
                                                 //  The application determines the child-window identifier; it must be unique for all child windows with the same parent window."
             createStruct->hInstance,            // [in, optional] HINSTANCE hInstance
             NULL);                              // [in, optional] LPVOID    lpParam
 
-    if (NULL == win->hListView)
+    if (NULL == win->listViewHWnd)
     {
         Win32LastErrorFPrintFWThenAbort(
-            stderr,                                           // _In_ FILE *stream
-            L"hListView: CreateWindowExW(lpClassName[%ls])",  // _In_ const wchar_t *format
-            WC_LISTVIEW);                                     // ...
+            stderr,                                              // _In_ FILE *stream
+            L"listViewHWnd: CreateWindowExW(lpClassName[%ls])",  // _In_ const wchar_t *format
+            WC_LISTVIEW);                                        // ...
     }
 
-    WIN32_DEBUG_LOGWF(stdout, L"INFO: hListView: %p\n", win->hListView);
+    WIN32_DEBUG_LOGWF(stdout, L"INFO: listViewHWnd: %p\n", win->listViewHWnd);
 
     // "This message does not return a value."
     SendMessage(
-        win->hListView,              // [in] HWND   hWnd
+        win->listViewHWnd,              // [in] HWND   hWnd
         WM_SETFONT,                  // [in] UINT   Msg
         (WPARAM) win->layout.hFont,  // [in] WPARAM wParam
         // "The low-order word of lParam specifies whether the control should be redrawn immediately upon setting the font.
@@ -1585,7 +1357,7 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
     // "Returns the index of the new column if successful, or -1 otherwise."
     const LRESULT insertColumn0Result =
         SendMessage(
-            win->hListView,    // [in] HWND   hWnd
+            win->listViewHWnd,    // [in] HWND   hWnd
             LVM_INSERTCOLUMN,  // [in] UINT   Msg
             // "Index of the new column."
             (WPARAM) 0,        // [in] WPARAM wParam
@@ -1595,7 +1367,7 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
     if (-1 == insertColumn0Result)
     {
         Win32LastErrorFPutWSThenAbort(stderr,  // _In_ FILE          *stream
-                                      L"SendMessage(win->hListView, LVM_INSERTCOLUMN, (WPARAM) 0, (LPARAM) &col1)");  // _In_ const wchar_t *msg
+                                      L"SendMessage(win->listViewHWnd, LVM_INSERTCOLUMN, (WPARAM) 0, (LPARAM) &col1)");  // _In_ const wchar_t *msg
     }
 
     const LVCOLUMNW col1 = {
@@ -1608,7 +1380,7 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
 
     const LRESULT insertColumn1Result =
         SendMessage(
-            win->hListView,    // [in] HWND   hWnd
+            win->listViewHWnd,    // [in] HWND   hWnd
             LVM_INSERTCOLUMN,  // [in] UINT   Msg
             // "Index of the new column."
             (WPARAM) 1,        // [in] WPARAM wParam
@@ -1618,7 +1390,7 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
     if (-1 == insertColumn1Result)
     {
         Win32LastErrorFPutWSThenAbort(stderr,  // _In_ FILE          *stream
-                                      L"SendMessage(win->hListView, LVM_INSERTCOLUMN, (WPARAM) 1, (LPARAM) &col1)");  // _In_ const wchar_t *msg
+                                      L"SendMessage(win->listViewHWnd, LVM_INSERTCOLUMN, (WPARAM) 1, (LPARAM) &col1)");  // _In_ const wchar_t *msg
     }
 
     ReloadListViewItemsFromConfig(win);  // _In_ const struct Window *win
@@ -1627,32 +1399,38 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
     // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/extended-list-view-styles
     // "Returns a DWORD value that contains the previous extended list-view control styles."
     SendMessage(
-        win->hListView,                // [in] HWND   hWnd
+        win->listViewHWnd,                // [in] HWND   hWnd
         LVM_SETEXTENDEDLISTVIEWSTYLE,  // [in] UINT   Msg
         // "DWORD value that specifies which styles in lParam are to be affected."
         (DWORD) (                      // [in] WPARAM wParam
             LVS_EX_AUTOSIZECOLUMNS     // "Automatically size listview columns."
             | LVS_EX_DOUBLEBUFFER      // "Paints via double-buffering, which reduces flicker."
-            | LVS_EX_FULLROWSELECT),   // "When an item is selected, the item and all its subitems are highlighted.
+            | LVS_EX_FULLROWSELECT     // "When an item is selected, the item and all its subitems are highlighted.
                                        //  This style is available only in conjunction with the LVS_REPORT style."
+            | LVS_EX_ONECLICKACTIVATE  // "The list-view control sends an LVN_ITEMACTIVATE notification code to the parent window
+                                       //  when the user clicks an item. This style also enables hot tracking in the list-view control.
+                                       //  Hot tracking means that when the cursor moves over an item, it is highlighted but not selected."
+            | LVS_EX_UNDERLINEHOT),    // "Causes those hot items that may be activated to be displayed with underlined text."
         // "DWORD value that specifies the extended list-view control styles to set."
         (DWORD) (                      // [in] LPARAM lParam
             LVS_EX_AUTOSIZECOLUMNS
             | LVS_EX_DOUBLEBUFFER
-            | LVS_EX_FULLROWSELECT));
+            | LVS_EX_FULLROWSELECT
+            | LVS_EX_ONECLICKACTIVATE
+            | LVS_EX_UNDERLINEHOT));
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/commctrl/nf-commctrl-setwindowsubclass
-    if (FALSE == SetWindowSubclass(win->hListView,        // [in] HWND         hWnd
+    if (FALSE == SetWindowSubclass(win->listViewHWnd,        // [in] HWND         hWnd
                                    ListViewSubclassProc,  // [in] SUBCLASSPROC pfnSubclass
                                    ID_SUBCLASS_LISTVIEW,  // [in] UINT_PTR     uIdSubclass
                                    (DWORD_PTR) win))      // [in] DWORD_PTR    dwRefData
     {
         Win32LastErrorFPutWSThenAbort(stderr,                                 // _In_ FILE          *stream
-                                      L"SetWindowSubclass(hListView, ...)");  // _In_ const wchar_t *msg
+                                      L"SetWindowSubclass(listViewHWnd, ...)");  // _In_ const wchar_t *msg
     }
 
     // Before this function returns, the following window messages are received by wndproc: WM_PARENTNOTIFY
-    win->hStaticTip =
+    win->staticTipHWnd =
         CreateWindowExW(
             0,                                    // [in]           DWORD     dwExStyle
             // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/common-control-window-classes
@@ -1682,19 +1460,19 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
             createStruct->hInstance,              // [in, optional] HINSTANCE hInstance
             NULL);                                // [in, optional] LPVOID    lpParam
 
-    if (NULL == win->hStaticTip)
+    if (NULL == win->staticTipHWnd)
     {
         Win32LastErrorFPrintFWThenAbort(
-            stderr,                                            // _In_ FILE *stream
-            L"hStaticTip: CreateWindowExW(lpClassName[%ls])",  // _In_ const wchar_t *format
-            WC_STATICW);                                       // ...
+            stderr,                                               // _In_ FILE *stream
+            L"staticTipHWnd: CreateWindowExW(lpClassName[%ls])",  // _In_ const wchar_t *format
+            WC_STATICW);                                          // ...
     }
 
-    WIN32_DEBUG_LOGWF(stdout, L"INFO: hStaticTip: %p\r\n", win->hStaticTip);
+    WIN32_DEBUG_LOGWF(stdout, L"INFO: staticTipHWnd: %p\r\n", win->staticTipHWnd);
 
     // "This message does not return a value."
     SendMessage(
-        win->hStaticTip,             // [in] HWND   hWnd
+        win->staticTipHWnd,          // [in] HWND   hWnd
         WM_SETFONT,                  // [in] UINT   Msg
         (WPARAM) win->layout.hFont,  // [in] WPARAM wParam
         // "The low-order word of lParam specifies whether the control should be redrawn immediately upon setting the font.
@@ -1704,7 +1482,7 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
             0));    // [in] WORD hiword
 
     // Before this function returns, the following window messages are received by wndproc: WM_PARENTNOTIFY
-    win->hButtonOk =
+    win->buttonOkHWnd =
         CreateWindowExW(
             0,                                  // [in]           DWORD     dwExStyle
             // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/common-control-window-classes
@@ -1732,25 +1510,25 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
             win->layout.buttonOkRectEx.width,   // [in]           int       nWidth
             win->layout.buttonOkRectEx.height,  // [in]           int       nHeight
             hWnd,                               // [in, optional] HWND      hWndParent
-            (HMENU) IDC_BUTTON_OK,              // [in, optional] HMENU     hMenu
+            (HMENU) (size_t) IDC_BUTTON_OK,     // [in, optional] HMENU     hMenu
                                   // "For a child window, hMenu specifies the child-window identifier, an integer value used by a dialog box control to notify its parent about events.
                                   //  The application determines the child-window identifier; it must be unique for all child windows with the same parent window."
             createStruct->hInstance,            // [in, optional] HINSTANCE hInstance
             NULL);                              // [in, optional] LPVOID    lpParam
 
-    if (NULL == win->hButtonOk)
+    if (NULL == win->buttonOkHWnd)
     {
         Win32LastErrorFPrintFWThenAbort(
-            stderr,                                           // _In_ FILE *stream
-            L"hButtonOk: CreateWindowExW(lpClassName[%ls])",  // _In_ const wchar_t *format
-            WC_BUTTONW);                                      // ...
+            stderr,                                              // _In_ FILE *stream
+            L"buttonOkHWnd: CreateWindowExW(lpClassName[%ls])",  // _In_ const wchar_t *format
+            WC_BUTTONW);                                         // ...
     }
 
-    WIN32_DEBUG_LOGWF(stdout, L"INFO: hButtonOk: %p\n", win->hButtonOk);
+    WIN32_DEBUG_LOGWF(stdout, L"INFO: buttonOkHWnd: %p\n", win->buttonOkHWnd);
 
     // "This message does not return a value."
     SendMessage(
-        win->hButtonOk,              // [in] HWND   hWnd
+        win->buttonOkHWnd,           // [in] HWND   hWnd
         WM_SETFONT,                  // [in] UINT   Msg
         (WPARAM) win->layout.hFont,  // [in] WPARAM wParam
         // "The low-order word of lParam specifies whether the control should be redrawn immediately upon setting the font.
@@ -1760,7 +1538,7 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
             0));    // [in] WORD hiword
 
     // Before this function returns, the following window messages are received by wndproc: WM_PARENTNOTIFY
-    win->hButtonCancel =
+    win->buttonCancelHWnd =
         CreateWindowExW(
             0,                                      // [in]           DWORD     dwExStyle
             // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/common-control-window-classes
@@ -1783,73 +1561,111 @@ WindowProc_WM_CREATE(_In_ const HWND   hWnd,
             win->layout.buttonCancelRectEx.width,   // [in]           int       nWidth
             win->layout.buttonCancelRectEx.height,  // [in]           int       nHeight
             hWnd,                                   // [in, optional] HWND      hWndParent
-            (HMENU) IDC_BUTTON_CANCEL,              // [in, optional] HMENU     hMenu
+            (HMENU) (size_t) IDC_BUTTON_CANCEL,     // [in, optional] HMENU     hMenu
                                                     // "For a child window, hMenu specifies the child-window identifier, an integer value used by a dialog box control to notify its parent about events.
                                                     //  The application determines the child-window identifier; it must be unique for all child windows with the same parent window."
             createStruct->hInstance,                // [in, optional] HINSTANCE hInstance
             NULL);                                  // [in, optional] LPVOID    lpParam
 
-    if (NULL == win->hButtonCancel)
+    if (NULL == win->buttonCancelHWnd)
     {
         Win32LastErrorFPrintFWThenAbort(
-            stderr,                                               // _In_ FILE *stream
-            L"hButtonCancel: CreateWindowExW(lpClassName[%ls])",  // _In_ const wchar_t *format
-            WC_BUTTONW);                                          // ...
+            stderr,                                                  // _In_ FILE *stream
+            L"buttonCancelHWnd: CreateWindowExW(lpClassName[%ls])",  // _In_ const wchar_t *format
+            WC_BUTTONW);                                             // ...
     }
 
-    WIN32_DEBUG_LOGWF(stdout, L"INFO: hButtonCancel: %p\r\n", win->hButtonCancel);
+    WIN32_DEBUG_LOGWF(stdout, L"INFO: buttonCancelHWnd: %p\r\n", win->buttonCancelHWnd);
 
     // "This message does not return a value."
     SendMessage(
-        win->hButtonCancel,          // [in] HWND   hWnd
+        win->buttonCancelHWnd,       // [in] HWND   hWnd
         WM_SETFONT,                  // [in] UINT   Msg
         (WPARAM) win->layout.hFont,  // [in] WPARAM wParam
         // "The low-order word of lParam specifies whether the control should be redrawn immediately upon setting the font.
         //  If this parameter is TRUE, the control redraws itself."
-        MAKELPARAM(                    // [in] LPARAM lParam
+        MAKELPARAM(                  // [in] LPARAM lParam
             FALSE,  // [in] WORD loword
             0));    // [in] WORD hiword
 
+    win->sizeGrepHWnd =
+        CreateWindowExW(
+            0,                                   // [in]           DWORD     dwExStyle
+            // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/common-control-window-classes
+            // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/buttons
+            WC_SCROLLBARW,                       // [in, optional] LPCWSTR   lpClassName
+            NULL,                                // [in, optional] LPCWSTR   lpWindowName
+            // Ref: https://learn.microsoft.com/en-us/windows/win32/winmsg/window-styles
+            (DWORD) (                            // [in]           DWORD     dwStyle
+                WS_CHILD                         // The window is a child window. A window with this style cannot have a menu bar. This style cannot be used with the WS_POPUP style.
+                | WS_VISIBLE                     // "The window is initially visible."
+                // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/scroll-bar-control-styles
+                | SBS_SIZEGRIP                   // "Same as SBS_SIZEBOX, but with a raised edge."
+                | SBS_SIZEBOXBOTTOMRIGHTALIGN),  // "Aligns the lower right corner of the size box with the lower right corner
+                                                 //  of the rectangle specified by the x, y, nWidth, and nHeight parameters of CreateWindowEx.
+                                                 //  The size box has the default size for system size boxes.
+                                                 //  Use this style with the SBS_SIZEBOX or SBS_SIZEGRIP styles."
+            win->layout.sizeGripRectEx.r.left,   // [in]           int       X
+            win->layout.sizeGripRectEx.r.top,    // [in]           int       Y
+            win->layout.sizeGripRectEx.width,    // [in]           int       nWidth
+            win->layout.sizeGripRectEx.height,   // [in]           int       nHeight
+            hWnd,                                // [in, optional] HWND      hWndParent
+            (HMENU) (size_t) IDC_SIZE_GRIP,      // [in, optional] HMENU     hMenu
+                                                 // "For a child window, hMenu specifies the child-window identifier, an integer value used by a dialog box control to notify its parent about events.
+                                                 //  The application determines the child-window identifier; it must be unique for all child windows with the same parent window."
+            createStruct->hInstance,             // [in, optional] HINSTANCE hInstance
+            NULL);                               // [in, optional] LPVOID    lpParam
+
+    if (NULL == win->sizeGrepHWnd)
+    {
+        Win32LastErrorFPrintFWThenAbort(
+            stderr,                                              // _In_ FILE *stream
+            L"sizeGrepHWnd: CreateWindowExW(lpClassName[%ls])",  // _In_ const wchar_t *format
+            WC_SCROLLBARW);                                      // ...
+    }
+
+    WIN32_DEBUG_LOGWF(stdout, L"INFO: sizeGrepHWnd: %p\n", win->sizeGrepHWnd);
+
     // Ref: https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowshookexw
-    win->hHookLowLevelKeyboard =
+    win->lowLevelKeyboardHHook =
         SetWindowsHookEx(WH_KEYBOARD_LL,           // [in] int       idHook
                          LowLevelKeyboardProc,     // [in] HOOKPROC  lpfn
                          createStruct->hInstance,  // [in] HINSTANCE hmod
                          (DWORD) 0);               // [in] DWORD     dwThreadId
 
-    if (NULL == win->hHookLowLevelKeyboard)
+    if (NULL == win->lowLevelKeyboardHHook)
     {
         Win32LastErrorFPutWSThenAbort(stderr,                                     // _In_ FILE          *stream
                                       L"SetWindowsHookEx(WH_KEYBOARD_LL, ...)");  // _In_ const wchar_t *msg
     }
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createpopupmenu
-    win->hPopupMenu = CreatePopupMenu();
-    if (NULL == win->hPopupMenu)
+    win->listViewPopupHMenu = CreatePopupMenu();
+    if (NULL == win->listViewPopupHMenu)
     {
         Win32LastErrorFPutWSThenAbort(stderr,                         // _In_ FILE          *stream
                                       L"NULL == CreatePopupMenu()");  // _In_ const wchar_t *msg
     }
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-appendmenuw
-    if (0 == AppendMenuW(win->hPopupMenu,                            // [in]           HMENU    hMenu
-                         MF_OWNERDRAW,                               // [in]           UINT     uFlags
+    if (0 == AppendMenuW(win->listViewPopupHMenu,                    // [in]           HMENU    hMenu
+                         MF_OWNERDRAW | MF_GRAYED,                   // [in]           UINT     uFlags
                          (UINT_PTR) IDM_POPUP_MENU_COPY_USERNAME,    // [in]           UINT_PTR uIDNewItem
                          (LPCWSTR) &POPUP_MENU_ITEM_COPY_USERNAME))  // [in, optional] LPCWSTR  lpNewItem
     {
         Win32LastErrorFPutWSThenAbort(
             stderr,  // _In_ FILE *stream
-            L"0 == AppendMenuW(hPopupMenu, MF_OWNERDRAW, IDM_POPUP_MENU_COPY_USERNAME, ...)");  // _In_ const wchar_t *msg
+            L"0 == AppendMenuW(listViewPopupHMenu, MF_OWNERDRAW, IDM_POPUP_MENU_COPY_USERNAME, ...)");  // _In_ const wchar_t *msg
     }
 
-    if (0 == AppendMenuW(win->hPopupMenu,                            // [in]           HMENU    hMenu
-                         MF_OWNERDRAW,                               // [in]           UINT     uFlags
+    if (0 == AppendMenuW(win->listViewPopupHMenu,                    // [in]           HMENU    hMenu
+                         MF_OWNERDRAW | MF_GRAYED,                   // [in]           UINT     uFlags
                          (UINT_PTR) IDM_POPUP_MENU_COPY_PASSWORD,    // [in]           UINT_PTR uIDNewItem
                          (LPCWSTR) &POPUP_MENU_ITEM_COPY_PASSWORD))  // [in, optional] LPCWSTR  lpNewItem
     {
         Win32LastErrorFPutWSThenAbort(
             stderr,  // _In_ FILE *stream
-            L"0 == AppendMenuW(hPopupMenu, MF_OWNERDRAW, IDM_POPUP_MENU_COPY_PASSWORD, ...)");  // _In_ const wchar_t *msg
+            L"0 == AppendMenuW(listViewPopupHMenu, MF_OWNERDRAW, IDM_POPUP_MENU_COPY_PASSWORD, ...)");  // _In_ const wchar_t *msg
     }
 
     // Ref: https://www.codeproject.com/Articles/17339/Modifying-the-System-Menu
@@ -2113,13 +1929,13 @@ OpenJsonConfig(_In_ struct Window *win)
     win->nullableOpenJsonConfigHThread = hThread;
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enablemenuitem
-    if (-1 == EnableMenuItem(win->menuBar.hFileMenu,          // [in] HMENU hMenu
+    if (-1 == EnableMenuItem(win->menuBar.fileMenuHMenu,      // [in] HMENU hMenu
                              IDM_MENU_FILE_OPEN_JSON_CONFIG,  // [in] UINT  uIDEnableItem
                              MF_BYCOMMAND | MF_GRAYED))       // [in] UINT  uEnable
     {
         Win32LastErrorFPutWSThenAbort(stderr,  // _In_ FILE          *stream
                                                // _In_ const wchar_t *format
-                                      L"-1 == EnableMenuItem(win->menuBar.hFileMenu, IDM_MENU_FILE_OPEN_JSON_CONFIG, MF_BYCOMMAND | MF_GRAYED)");
+                                      L"-1 == EnableMenuItem(win->menuBar.fileMenuHMenu, IDM_MENU_FILE_OPEN_JSON_CONFIG, MF_BYCOMMAND | MF_GRAYED)");
     }
 }
 
@@ -2157,13 +1973,13 @@ WindowProc_WM_COMMAND(_In_ const HWND   hWnd,
     else*/ if (IDC_BUTTON_OK == LOWORD(wParam) && BN_CLICKED == HIWORD(wParam))
     {
         __attribute__((unused))
-        const HWND hButtonOk = (HWND) lParam;
+        const HWND buttonOkHWnd = (HWND) lParam;
         mustCopyPassword = true;
     }
     else if (IDC_BUTTON_CANCEL == LOWORD(wParam) && BN_CLICKED == HIWORD(wParam))
     {
         __attribute__((unused))
-        const HWND hButtonCancel = (HWND) lParam;
+        const HWND buttonCancelHWnd = (HWND) lParam;
         mustHideMainWindow = true;
     }
     else if (0 == HIWORD(wParam) && IDM_MENU_FILE_OPEN_JSON_CONFIG == LOWORD(wParam))
@@ -2261,69 +2077,81 @@ WindowProc_WM_SIZE(__attribute__((unused))
     }
 
     // The low-order word of lParam specifies the new width of the client area.
-    const DWORD dwWidth  = LOWORD(lParam);
+    const DWORD width  = LOWORD(lParam);
     // The high-order word of lParam specifies the new height of the client area.
-    const DWORD dwHeight = HIWORD(lParam);
+    const DWORD height = HIWORD(lParam);
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowpos
-    if (0 == SetWindowPos(win->hListView,                  // [in]           HWND hWnd
+    if (0 == SetWindowPos(win->listViewHWnd,                  // [in]           HWND hWnd
                           NULL,                            // [in, optional] HWND hWndInsertAfter
                           win->layout.scaledSpacing,       // [in]           int  X
                                                            // [in]           int  Y
                           win->layout.scaledSpacing + win->layout.labelDescRectEx.height + win->layout.scaledSpacing,
                                                            // [in]           int  cx
-                          dwWidth - win->layout.scaledSpacing - win->layout.scaledSpacing,
+                          width - win->layout.scaledSpacing - win->layout.scaledSpacing,
                                                            // [in]           int  cy
-                          dwHeight - win->layout.scaledSpacing - win->layout.buttonOkRectEx.height
+                          height - win->layout.scaledSpacing - win->layout.buttonOkRectEx.height
                               - win->layout.scaledSpacing - win->layout.labelTipRectEx.height
                               - win->layout.scaledSpacing - win->layout.scaledSpacing
                               - win->layout.labelDescRectEx.height - win->layout.scaledSpacing,
                           SWP_NOACTIVATE | SWP_NOZORDER))  // [in]           UINT uFlags
     {
         Win32LastErrorFPutWSThenAbort(stderr,                            // _In_ FILE          *stream
-                                      L"SetWindowPos(hListView, ...)");  // _In_ const wchar_t *msg
+                                      L"SetWindowPos(listViewHWnd, ...)");  // _In_ const wchar_t *msg
     }
 
-    if (0 == SetWindowPos(win->hStaticTip,                              // [in]           HWND hWnd
+    if (0 == SetWindowPos(win->staticTipHWnd,                           // [in]           HWND hWnd
                           NULL,                                         // [in, optional] HWND hWndInsertAfter
                           win->layout.scaledSpacing,                    // [in]           int  X
                                                                         // [in]           int  Y
-                          dwHeight - win->layout.scaledSpacing - win->layout.buttonOkRectEx.height
+                          height - win->layout.scaledSpacing - win->layout.buttonOkRectEx.height
                               - win->layout.scaledSpacing - win->layout.labelTipRectEx.height,
                           0,                                            // [in]           int  cx
                           0,                                            // [in]           int  cy
                           SWP_NOACTIVATE | SWP_NOSIZE | SWP_NOZORDER))  // [in]           UINT uFlags
     {
-        Win32LastErrorFPutWSThenAbort(stderr,                             // _In_ FILE          *stream
-                                      L"SetWindowPos(hStaticTip, ...)");  // _In_ const wchar_t *msg
-    }
-
-    if (0 == SetWindowPos(win->hButtonOk,                               // [in]           HWND hWnd
-                          NULL,                                         // [in, optional] HWND hWndInsertAfter
-                                                                        // [in]           int  X
-                          win->layout.scaledSpacing,
-                                                                        // [in]           int  Y
-                          dwHeight - win->layout.scaledSpacing - win->layout.buttonOkRectEx.height,
-                          0,                                            // [in]           int  cx
-                          0,                                            // [in]           int  cy
-                          SWP_NOACTIVATE | SWP_NOSIZE | SWP_NOZORDER))  // [in]           UINT uFlags
-    {
-        Win32LastErrorFPutWSThenAbort(stderr,                            // _In_ FILE          *stream
-                                      L"SetWindowPos(hButtonOk, ...)");  // _In_ const wchar_t *msg
-    }
-
-    if (0 == SetWindowPos(win->hButtonCancel,                           // [in]           HWND hWnd
-                          NULL,                                         // [in, optional] HWND hWndInsertAfter
-                                                                        // [in]           int  X
-                          dwWidth - win->layout.scaledSpacing - win->layout.buttonCancelRectEx.width,
-                                                                        // [in]           int  Y
-                          dwHeight - win->layout.scaledSpacing - win->layout.buttonCancelRectEx.height,
-                          0,                                            // [in]           int  cx
-                          0,                                            // [in]           int  cy
-                          SWP_NOACTIVATE | SWP_NOSIZE | SWP_NOZORDER))  // [in]           UINT uFlags
-    {
         Win32LastErrorFPutWSThenAbort(stderr,                                // _In_ FILE          *stream
-                                      L"SetWindowPos(hButtonCancel, ...)");  // _In_ const wchar_t *msg
+                                      L"SetWindowPos(staticTipHWnd, ...)");  // _In_ const wchar_t *msg
+    }
+
+    if (0 == SetWindowPos(win->buttonOkHWnd,                            // [in]           HWND hWnd
+                          NULL,                                         // [in, optional] HWND hWndInsertAfter
+                                                                        // [in]           int  X
+                          win->layout.sizeGripRectEx.width + win->layout.scaledSpacing,
+                                                                        // [in]           int  Y
+                          height - win->layout.scaledSpacing - win->layout.buttonOkRectEx.height,
+                          0,                                            // [in]           int  cx
+                          0,                                            // [in]           int  cy
+                          SWP_NOACTIVATE | SWP_NOSIZE | SWP_NOZORDER))  // [in]           UINT uFlags
+    {
+        Win32LastErrorFPutWSThenAbort(stderr,                               // _In_ FILE          *stream
+                                      L"SetWindowPos(buttonOkHWnd, ...)");  // _In_ const wchar_t *msg
+    }
+
+    if (0 == SetWindowPos(win->buttonCancelHWnd,                        // [in]           HWND hWnd
+                          NULL,                                         // [in, optional] HWND hWndInsertAfter
+                                                                        // [in]           int  X
+                          width - win->layout.sizeGripRectEx.width - win->layout.scaledSpacing - win->layout.buttonCancelRectEx.width,
+                                                                        // [in]           int  Y
+                          height - win->layout.scaledSpacing - win->layout.buttonCancelRectEx.height,
+                          0,                                            // [in]           int  cx
+                          0,                                            // [in]           int  cy
+                          SWP_NOACTIVATE | SWP_NOSIZE | SWP_NOZORDER))  // [in]           UINT uFlags
+    {
+        Win32LastErrorFPutWSThenAbort(stderr,                                   // _In_ FILE          *stream
+                                      L"SetWindowPos(buttonCancelHWnd, ...)");  // _In_ const wchar_t *msg
+    }
+
+    if (0 == SetWindowPos(win->sizeGrepHWnd,                            // [in]           HWND hWnd
+                          NULL,                                         // [in, optional] HWND hWndInsertAfter
+                          width - win->layout.sizeGripRectEx.width,     // [in]           int  X
+                          height - win->layout.sizeGripRectEx.height,   // [in]           int  Y
+                          0,                                            // [in]           int  cx
+                          0,                                            // [in]           int  cy
+                          SWP_NOACTIVATE | SWP_NOSIZE | SWP_NOZORDER))  // [in]           UINT uFlags
+    {
+        Win32LastErrorFPutWSThenAbort(stderr,                               // _In_ FILE          *stream
+                                      L"SetWindowPos(sizeGrepHWnd, ...)");  // _In_ const wchar_t *msg
     }
 }
 
@@ -2339,8 +2167,8 @@ WindowProc_WM_SETFOCUS(_In_ const HWND   hWnd,
                                              WINDOW_PTR_INDEX,                               // _In_ const int      index
                                              L"GetWindowLongPtrW(hWnd, WINDOW_PTR_INDEX)");  // _In_ const wchar_t *description
 
-    Win32SetFocusOrAbort(win->hListView,           // _In_opt_ HWND           hNullableWnd
-                         L"SetFocus(hListView)");  // _In_     const wchar_t *errorFormat
+    Win32SetFocusOrAbort(win->listViewHWnd,           // _In_opt_ HWND           hNullableWnd
+                         L"SetFocus(listViewHWnd)");  // _In_     const wchar_t *errorFormat
 }
 
 // Ref: https://learn.microsoft.com/en-us/windows/win32/hidpi/wm-dpichanged
@@ -2389,7 +2217,7 @@ WindowProc_WM_DPICHANGED(_In_ const HWND   hWnd,
                                       L"SetWindowPos(hWnd, ...)");  // _In_ const wchar_t *msg
     }
 
-    if (0 == SetWindowPos(win->hStaticDesc,                    // [in]           HWND hWnd
+    if (0 == SetWindowPos(win->staticDescHWnd,                 // [in]           HWND hWnd
                           NULL,                                // [in, optional] HWND hWndInsertAfter
                           win->layout.labelDescRectEx.r.left,  // [in]           int  X
                           win->layout.labelDescRectEx.r.top,   // [in]           int  Y
@@ -2398,22 +2226,22 @@ WindowProc_WM_DPICHANGED(_In_ const HWND   hWnd,
                           SWP_NOACTIVATE | SWP_NOZORDER))      // [in]           UINT uFlags
     {
         Win32LastErrorFPutWSThenAbort(stderr,                              // _In_ FILE          *stream
-                                      L"SetWindowPos(hStaticDesc, ...)");  // _In_ const wchar_t *msg
+                                      L"SetWindowPos(staticDescHWnd, ...)");  // _In_ const wchar_t *msg
     }
 
-    if (0 == SetWindowPos(win->hListView,                    // [in]           HWND hWnd
-                          NULL,                              // [in, optional] HWND hWndInsertAfter
+    if (0 == SetWindowPos(win->listViewHWnd,                  // [in]           HWND hWnd
+                          NULL,                               // [in, optional] HWND hWndInsertAfter
                           win->layout.listViewRectEx.r.left,  // [in]           int  X
                           win->layout.listViewRectEx.r.top,   // [in]           int  Y
                           win->layout.listViewRectEx.width,   // [in]           int  cx
                           win->layout.listViewRectEx.height,  // [in]           int  cy
-                          SWP_NOACTIVATE | SWP_NOZORDER))    // [in]           UINT uFlags
+                          SWP_NOACTIVATE | SWP_NOZORDER))     // [in]           UINT uFlags
     {
-        Win32LastErrorFPutWSThenAbort(stderr,                           // _In_ FILE          *stream
-                                      L"SetWindowPos(hListView, ...)");  // _In_ const wchar_t *msg
+        Win32LastErrorFPutWSThenAbort(stderr,                               // _In_ FILE          *stream
+                                      L"SetWindowPos(listViewHWnd, ...)");  // _In_ const wchar_t *msg
     }
 
-    if (0 == SetWindowPos(win->hStaticTip,                    // [in]           HWND hWnd
+    if (0 == SetWindowPos(win->staticTipHWnd,                 // [in]           HWND hWnd
                           NULL,                               // [in, optional] HWND hWndInsertAfter
                           win->layout.labelTipRectEx.r.left,  // [in]           int  X
                           win->layout.labelTipRectEx.r.top,   // [in]           int  Y
@@ -2421,11 +2249,11 @@ WindowProc_WM_DPICHANGED(_In_ const HWND   hWnd,
                           win->layout.labelTipRectEx.height,  // [in]           int  cy
                           SWP_NOACTIVATE | SWP_NOZORDER))     // [in]           UINT uFlags
     {
-        Win32LastErrorFPutWSThenAbort(stderr,                             // _In_ FILE          *stream
-                                      L"SetWindowPos(hStaticTip, ...)");  // _In_ const wchar_t *msg
+        Win32LastErrorFPutWSThenAbort(stderr,                                // _In_ FILE          *stream
+                                      L"SetWindowPos(staticTipHWnd, ...)");  // _In_ const wchar_t *msg
     }
 
-    if (0 == SetWindowPos(win->hButtonOk,                     // [in]           HWND hWnd
+    if (0 == SetWindowPos(win->buttonOkHWnd,                  // [in]           HWND hWnd
                           NULL,                               // [in, optional] HWND hWndInsertAfter
                           win->layout.buttonOkRectEx.r.left,  // [in]           int  X
                           win->layout.buttonOkRectEx.r.top,   // [in]           int  Y
@@ -2433,11 +2261,11 @@ WindowProc_WM_DPICHANGED(_In_ const HWND   hWnd,
                           win->layout.buttonOkRectEx.height,  // [in]           int  cy
                           SWP_NOACTIVATE | SWP_NOZORDER))     // [in]           UINT uFlags
     {
-        Win32LastErrorFPutWSThenAbort(stderr,                            // _In_ FILE          *stream
-                                      L"SetWindowPos(hButtonOk, ...)");  // _In_ const wchar_t *msg
+        Win32LastErrorFPutWSThenAbort(stderr,                               // _In_ FILE          *stream
+                                      L"SetWindowPos(buttonOkHWnd, ...)");  // _In_ const wchar_t *msg
     }
 
-    if (0 == SetWindowPos(win->hButtonCancel,                     // [in]           HWND hWnd
+    if (0 == SetWindowPos(win->buttonCancelHWnd,                  // [in]           HWND hWnd
                           NULL,                                   // [in, optional] HWND hWndInsertAfter
                           win->layout.buttonCancelRectEx.r.left,  // [in]           int  X
                           win->layout.buttonCancelRectEx.r.top,   // [in]           int  Y
@@ -2445,8 +2273,8 @@ WindowProc_WM_DPICHANGED(_In_ const HWND   hWnd,
                           win->layout.buttonCancelRectEx.height,  // [in]           int  cy
                           SWP_NOACTIVATE | SWP_NOZORDER))         // [in]           UINT uFlags
     {
-        Win32LastErrorFPutWSThenAbort(stderr,                                // _In_ FILE          *stream
-                                      L"SetWindowPos(hButtonCancel, ...)");  // _In_ const wchar_t *msg
+        Win32LastErrorFPutWSThenAbort(stderr,                                   // _In_ FILE          *stream
+                                      L"SetWindowPos(buttonCancelHWnd, ...)");  // _In_ const wchar_t *msg
     }
 }
 
@@ -2575,14 +2403,88 @@ WindowProc_CUSTOM_WM_OPEN_JSON_CONFIG_DONE(_In_ const HWND   hWnd,
     }
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enablemenuitem
-    if (-1 == EnableMenuItem(win->menuBar.hFileMenu,          // [in] HMENU hMenu
+    if (-1 == EnableMenuItem(win->menuBar.fileMenuHMenu,      // [in] HMENU hMenu
                              IDM_MENU_FILE_OPEN_JSON_CONFIG,  // [in] UINT  uIDEnableItem
                              MF_BYCOMMAND | MF_ENABLED))      // [in] UINT  uEnable
     {
         Win32LastErrorFPutWSThenAbort(stderr,  // _In_ FILE          *stream
                                                // _In_ const wchar_t *format
-                                      L"-1 == EnableMenuItem(win->menuBar.hFileMenu, IDM_MENU_FILE_OPEN_JSON_CONFIG, MF_BYCOMMAND | MF_ENABLED)");
+                                      L"-1 == EnableMenuItem(win->menuBar.fileMenuHMenu, IDM_MENU_FILE_OPEN_JSON_CONFIG, MF_BYCOMMAND | MF_ENABLED)");
     }
+}
+
+void
+EnableMenuCopyItems(_In_ const HMENU hMenu,
+                    _In_ const UINT  copyUsernameItemId,
+                    _In_ const UINT  copyPasswordItemId,
+                    _In_ const bool  listViewHasSelection)
+{
+    // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enablemenuitem
+    if (-1 == EnableMenuItem(hMenu,                                                            // [in] HMENU hMenu
+                             copyUsernameItemId,                                               // [in] UINT  uIDEnableItem
+                             MF_BYCOMMAND | (listViewHasSelection ? MF_ENABLED : MF_GRAYED)))  // [in] UINT  uEnable
+    {
+        Win32LastErrorFPutWSThenAbort(stderr,  // _In_ FILE          *stream
+                                               // _In_ const wchar_t *format
+                                      L"-1 == EnableMenuItem(hMenu, copyUsernameItemId, ...)");
+    }
+
+    if (-1 == EnableMenuItem(hMenu,                                                            // [in] HMENU hMenu
+                             copyPasswordItemId,                                               // [in] UINT  uIDEnableItem
+                             MF_BYCOMMAND | (listViewHasSelection ? MF_ENABLED : MF_GRAYED)))  // [in] UINT  uEnable
+    {
+        Win32LastErrorFPutWSThenAbort(stderr,  // _In_ FILE          *stream
+                                               // _In_ const wchar_t *format
+                                      L"-1 == EnableMenuItem(hMenu, copyPasswordItemId, ...)");
+    }
+}
+
+bool
+WindowProc_WM_NOTIFY_Try(_In_ const HWND    hWnd,
+                         // "The identifier of the common control sending the message.
+                         //  This identifier is not guaranteed to be unique.
+                         //  An application should use the hwndFrom or idFrom member of the NMHDR structure
+                         //  (passed as the lParam parameter) to identify the control."
+                         __attribute__((unused))
+                         _In_  const WPARAM  wParam,
+                         // "A pointer to an NMHDR structure that contains the notification code and additional information.
+                         //  For some notification messages, this parameter points to a larger structure
+                         //  that has the NMHDR structure as its first member."
+                         _In_  const LPARAM  lParam,
+                         _Out_ LRESULT      *result)
+{
+    WIN32_ASSERT(NULL != result);  // _In_ const bool assertResult
+
+    struct Window *win =
+        Win32WindowHandleGetWindowPtrOrAbort(hWnd,              // _In_ const HWND     hWnd
+                                             WINDOW_PTR_INDEX,  // _In_ const int      index
+                                             L"GetWindowLongPtrW(hWnd, WINDOW_PTR_INDEX)");  // _In_ const wchar_t *description
+
+    const NMHDR *notifyMsgHeader = (const NMHDR *) lParam;
+    if (win->listViewHWnd == notifyMsgHeader->hwndFrom)
+    {
+        if (LVN_ITEMCHANGED == notifyMsgHeader->code)
+        {
+            const NMLISTVIEW *lv = (const NMLISTVIEW *) lParam;
+            if (LVIF_STATE == (lv->uChanged & LVIF_STATE))
+            {
+                const bool isSelected = (LVIS_SELECTED == (lv->uNewState & LVIS_SELECTED));
+
+                EnableMenuCopyItems(win->menuBar.editMenuHMenu,   // _In_ const HMENU hMenu
+                                    IDM_MENU_EDIT_COPY_USERNAME,  // _In_ const UINT  copyUsernameItemId
+                                    IDM_MENU_EDIT_COPY_PASSWORD,  // _In_ const UINT  copyPasswordItemId
+                                    isSelected);                  // _In_ const bool  listViewHasSelection
+
+                EnableMenuCopyItems(win->listViewPopupHMenu,       // _In_ const HMENU hMenu
+                                    IDM_POPUP_MENU_COPY_USERNAME,  // _In_ const UINT  copyUsernameItemId
+                                    IDM_POPUP_MENU_COPY_PASSWORD,  // _In_ const UINT  copyPasswordItemId
+                                    isSelected);                   // _In_ const bool  listViewHasSelection
+            }
+            WIN32_DEBUG_BREAKPOINT;
+        }
+        WIN32_DEBUG_BREAKPOINT;
+    }
+    return false;
 }
 
 /**
@@ -2676,6 +2578,7 @@ WindowProc(_In_ const HWND   hWnd,
             WindowProc_WM_CREATE(hWnd,     // _In_ const HWND   hWnd
                                  wParam,   // _In_ const WPARAM wParam
                                  lParam);  // _In_ const LPARAM lParam
+
             // "If an application processes this message, it should return zero to continue creation of the window."
             return 0;
         }
@@ -2687,6 +2590,7 @@ WindowProc(_In_ const HWND   hWnd,
             WindowProc_WM_GETMINMAXINFO(hWnd,     // _In_ const HWND   hWnd
                                         wParam,   // _In_ const WPARAM wParam
                                         lParam);  // _In_ const LPARAM lParam
+
             // "If an application processes this message, it should return zero."
             return 0;
         }
@@ -2695,6 +2599,7 @@ WindowProc(_In_ const HWND   hWnd,
             WindowProc_WM_COMMAND(hWnd,     // _In_ const HWND   hWnd
                                   wParam,   // _In_ const WPARAM wParam
                                   lParam);  // _In_ const LPARAM lParam
+
             // "If an application processes this message, it should return zero."
             return 0;
         }
@@ -2704,6 +2609,7 @@ WindowProc(_In_ const HWND   hWnd,
             WindowProc_WM_SIZE(hWnd,     // _In_ const HWND   hWnd
                                wParam,   // _In_ const WPARAM wParam
                                lParam);  // _In_ const LPARAM lParam
+
             // "If an application processes this message, it should return zero."
             return 0;
         }
@@ -2714,6 +2620,7 @@ WindowProc(_In_ const HWND   hWnd,
             WindowProc_WM_SETFOCUS(hWnd,     // _In_ const HWND   hWnd
                                    wParam,   // _In_ const WPARAM wParam
                                    lParam);  // _In_ const LPARAM lParam
+
             // "An application should return zero if it processes this message."
             return 0;
         }
@@ -2723,6 +2630,7 @@ WindowProc(_In_ const HWND   hWnd,
             WindowProc_WM_DPICHANGED(hWnd,     // _In_ const HWND   hWnd
                                      wParam,   // _In_ const WPARAM wParam
                                      lParam);  // _In_ const LPARAM lParam
+
             // "If an application processes this message, it should return zero."
             return 0;
         }
@@ -2757,6 +2665,20 @@ WindowProc(_In_ const HWND   hWnd,
                                                        lParam);  // _In_ const LPARAM lParam
             return 0;
         }
+        // Ref: https://learn.microsoft.com/en-us/windows/win32/controls/wm-notify
+        case WM_NOTIFY:
+        {
+            LRESULT lResult = LLONG_MIN;
+            if (WindowProc_WM_NOTIFY_Try(hWnd,       // _In_  const HWND    hWnd
+                                         wParam,     // _In_  const WPARAM  wParam
+                                         lParam,     // _In_  const LPARAM  lParam
+                                         &lResult))  // _Out_ LRESULT      *result
+            {
+                return lResult;
+            }
+            // Else: Return result from: DefWindowProcW(...)
+            break;
+        }
         // Ref: https://learn.microsoft.com/en-us/windows/win32/menurc/wm-syscommand
         case WM_SYSCOMMAND:
         {
@@ -2778,6 +2700,7 @@ WindowProc(_In_ const HWND   hWnd,
             WindowProc_WM_CLOSE(hWnd,     // _In_ const HWND   hWnd
                                 wParam,   // _In_ const WPARAM wParam
                                 lParam);  // _In_ const LPARAM lParam
+
             // "If an application processes this message, it should return zero."
             return 0;
         }
@@ -2786,6 +2709,7 @@ WindowProc(_In_ const HWND   hWnd,
         {
             // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-postquitmessage
             PostQuitMessage(0);  // [in] int nExitCode
+
             // "If an application processes this message, it should return zero."
             return 0;
         }
@@ -2930,84 +2854,84 @@ struct MenuBar
 CreateMainMenu()
 {
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createmenu
-    HMENU hMenuBar = CreateMenu();
+    HMENU menuBarHMenu = CreateMenu();
 
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createpopupmenu
-    HMENU hFileMenu   = CreatePopupMenu();
-    HMENU hEditMenu   = CreatePopupMenu();
-    HMENU hWindowMenu = CreatePopupMenu();
-    HMENU hHelpMenu   = CreatePopupMenu();
+    HMENU fileMenuHMenu   = CreatePopupMenu();
+    HMENU editMenuHMenu   = CreatePopupMenu();
+    HMENU windowMenuHMenu = CreatePopupMenu();
+    HMENU helpMenuHMenu   = CreatePopupMenu();
 
-    WIN32_API_MACRO_APPEND_MENUW(hMenuBar,                              // [in]           HMENU    hMenu
+    WIN32_API_MACRO_APPEND_MENUW(menuBarHMenu,                          // [in]           HMENU    hMenu
                                  MF_POPUP | MF_OWNERDRAW,               // [in]           UINT     uFlags
-                                 (UINT_PTR) hFileMenu,                  // [in]           UINT_PTR uIDNewItem
+                                 (UINT_PTR) fileMenuHMenu,              // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_TOP_LEVEL_FILE);  // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hMenuBar,                              // [in]           HMENU    hMenu
+    WIN32_API_MACRO_APPEND_MENUW(menuBarHMenu,                          // [in]           HMENU    hMenu
                                  MF_POPUP | MF_OWNERDRAW,               // [in]           UINT     uFlags
-                                 (UINT_PTR) hEditMenu,                  // [in]           UINT_PTR uIDNewItem
+                                 (UINT_PTR) editMenuHMenu,              // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_TOP_LEVEL_EDIT);  // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hMenuBar,                                // [in]           HMENU    hMenu
+    WIN32_API_MACRO_APPEND_MENUW(menuBarHMenu,                            // [in]           HMENU    hMenu
                                  MF_POPUP | MF_OWNERDRAW,                 // [in]           UINT     uFlags
-                                 (UINT_PTR) hWindowMenu,                  // [in]           UINT_PTR uIDNewItem
+                                 (UINT_PTR) windowMenuHMenu,              // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_TOP_LEVEL_WINDOW);  // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hMenuBar,                              // [in]           HMENU    hMenu
+    WIN32_API_MACRO_APPEND_MENUW(menuBarHMenu,                          // [in]           HMENU    hMenu
                                  MF_POPUP | MF_OWNERDRAW,               // [in]           UINT     uFlags
-                                 (UINT_PTR) hHelpMenu,                  // [in]           UINT_PTR uIDNewItem
+                                 (UINT_PTR) helpMenuHMenu,              // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_TOP_LEVEL_HELP);  // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hFileMenu,                                    // [in]           HMENU    hMenu
+    WIN32_API_MACRO_APPEND_MENUW(fileMenuHMenu,                                // [in]           HMENU    hMenu
                                  MF_OWNERDRAW,                                 // [in]           UINT     uFlags
                                  (UINT_PTR) IDM_MENU_FILE_OPEN_JSON_CONFIG,    // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_FILE_OPEN_JSON_CONFIG);  // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hFileMenu,     // [in]           HMENU    hMenu
-                                 MF_SEPARATOR,  // [in]           UINT     uFlags
-                                 (UINT_PTR) 0,  // [in]           UINT_PTR uIDNewItem
-                                 NULL);         // [in, optional] LPCWSTR  lpNewItem
+    WIN32_API_MACRO_APPEND_MENUW(fileMenuHMenu,  // [in]           HMENU    hMenu
+                                 MF_SEPARATOR,   // [in]           UINT     uFlags
+                                 (UINT_PTR) 0,   // [in]           UINT_PTR uIDNewItem
+                                 NULL);          // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hFileMenu,                        // [in]           HMENU    hMenu
+    WIN32_API_MACRO_APPEND_MENUW(fileMenuHMenu,                    // [in]           HMENU    hMenu
                                  MF_OWNERDRAW,                     // [in]           UINT     uFlags
                                  (UINT_PTR) IDM_MENU_FILE_EXIT,    // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_FILE_EXIT);  // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hEditMenu,                               // [in]           HMENU    hMenu
-                                 MF_OWNERDRAW,                            // [in]           UINT     uFlags
+    WIN32_API_MACRO_APPEND_MENUW(editMenuHMenu,                           // [in]           HMENU    hMenu
+                                 MF_OWNERDRAW | MF_GRAYED,                // [in]           UINT     uFlags
                                  (UINT_PTR) IDM_MENU_EDIT_COPY_USERNAME,  // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_COPY_USERNAME);     // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hEditMenu,                               // [in]           HMENU    hMenu
-                                 MF_OWNERDRAW,                            // [in]           UINT     uFlags
+    WIN32_API_MACRO_APPEND_MENUW(editMenuHMenu,                           // [in]           HMENU    hMenu
+                                 MF_OWNERDRAW | MF_GRAYED,                // [in]           UINT     uFlags
                                  (UINT_PTR) IDM_MENU_EDIT_COPY_PASSWORD,  // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_COPY_PASSWORD);     // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hWindowMenu,                        // [in]           HMENU    hMenu
+    WIN32_API_MACRO_APPEND_MENUW(windowMenuHMenu,                    // [in]           HMENU    hMenu
                                  MF_OWNERDRAW,                       // [in]           UINT     uFlags
                                  (UINT_PTR) IDM_MENU_WINDOW_HIDE,    // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_WINDOW_HIDE);  // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hHelpMenu,                                      // [in]           HMENU    hMenu
+    WIN32_API_MACRO_APPEND_MENUW(helpMenuHMenu,                                  // [in]           HMENU    hMenu
                                  MF_OWNERDRAW,                                   // [in]           UINT     uFlags
                                  (UINT_PTR) IDM_MENU_HELP_KEYBOARD_SHORTCUTS,    // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_HELP_KEYBOARD_SHORTCUTS);  // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hHelpMenu,     // [in]           HMENU    hMenu
-                                 MF_SEPARATOR,  // [in]           UINT     uFlags
-                                 (UINT_PTR) 0,  // [in]           UINT_PTR uIDNewItem
-                                 NULL);         // [in, optional] LPCWSTR  lpNewItem
+    WIN32_API_MACRO_APPEND_MENUW(helpMenuHMenu,  // [in]           HMENU    hMenu
+                                 MF_SEPARATOR,   // [in]           UINT     uFlags
+                                 (UINT_PTR) 0,   // [in]           UINT_PTR uIDNewItem
+                                 NULL);          // [in, optional] LPCWSTR  lpNewItem
 
-    WIN32_API_MACRO_APPEND_MENUW(hHelpMenu,                         // [in]           HMENU    hMenu
+    WIN32_API_MACRO_APPEND_MENUW(helpMenuHMenu,                     // [in]           HMENU    hMenu
                                  MF_OWNERDRAW,                      // [in]           UINT     uFlags
                                  (UINT_PTR) IDM_MENU_HELP_ABOUT,    // [in]           UINT_PTR uIDNewItem
                                  (LPCWSTR) &MENU_ITEM_HELP_ABOUT);  // [in, optional] LPCWSTR  lpNewItem
     struct MenuBar menuBar = {
-        .hMenuBar    = hMenuBar,
-        .hFileMenu   = hFileMenu,
-        .hEditMenu   = hEditMenu,
-        .hWindowMenu = hWindowMenu,
-        .hHelpMenu   = hHelpMenu,
+        .menuBarHMenu    = menuBarHMenu,
+        .fileMenuHMenu   = fileMenuHMenu,
+        .editMenuHMenu   = editMenuHMenu,
+        .windowMenuHMenu = windowMenuHMenu,
+        .helpMenuHMenu   = helpMenuHMenu,
     };
     return menuBar;
 }
@@ -3190,7 +3114,7 @@ wWinMain(HINSTANCE hInstance,      // The operating system uses this value to id
             // "If the nWidth parameter is set to CW_USEDEFAULT, the system ignores nHeight."
             0,                                 // [in]           int       nHeight
             NULL,                              // [in, optional] HWND      hWndParent
-            global.win.menuBar.hMenuBar,       // [in, optional] HMENU     hMenu
+            global.win.menuBar.menuBarHMenu,   // [in, optional] HMENU     hMenu
             hInstance,                         // [in, optional] HINSTANCE hInstance
             &global.win);                      // [in, optional] LPVOID    lpParam
 

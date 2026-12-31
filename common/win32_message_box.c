@@ -1218,6 +1218,8 @@ StaticRichEditSubclassProc_WM_CONTEXTMENU(_In_    const HWND     hWndRichEditMes
                                           _In_    const LPARAM   lParam,
                                           _Inout_ struct Window *win)
 {
+    WIN32_ASSERT(NULL != win);  // _In_ const bool assertResult
+
     // "lParam
     //  The low-order word specifies the horizontal position of the cursor, in screen coordinates, at the time of the mouse click.
     //  The high-order word specifies the vertical position of the cursor, in screen coordinates, at the time of the mouse click."
@@ -1359,6 +1361,8 @@ StaticRichEditSubclassProc_WM_MENUSELECT_Try(__attribute__((unused))
                                              _In_    const LPARAM   lParam,
                                              _Inout_ struct Window *win)
 {
+    WIN32_ASSERT(NULL != win);  // _In_ const bool assertResult
+
     // Ref: https://learn.microsoft.com/en-us/windows/win32/winmsg/hiword
     const UINT flags = HIWORD(wParam);
     // Ref: https://learn.microsoft.com/en-us/windows/win32/winmsg/loword
@@ -1405,6 +1409,8 @@ StaticRichEditSubclassProc_WM_EXITMENULOOP_Try(__attribute__((unused))
                                                _In_    const LPARAM   lParam,
                                                _Inout_ struct Window *win)
 {
+    WIN32_ASSERT(NULL != win);  // _In_ const bool assertResult
+
     const bool isShortcutMenu = (bool) wParam;
     if (isShortcutMenu)
     {
@@ -1452,6 +1458,8 @@ StaticRichEditSubclassProc_WM_COMMAND(_In_    const HWND     hWndRichEditMessage
                                       _In_    const LPARAM   lParam,
                                       _Inout_ struct Window *win)
 {
+    WIN32_ASSERT(NULL != win);  // _In_ const bool assertResult
+
     // Ref: https://learn.microsoft.com/en-us/windows/win32/winmsg/hiword
     if (0 == HIWORD(wParam) || 0 == lParam)
     {
@@ -1534,6 +1542,8 @@ StaticRichEditSubclassProc_WM_MEASUREITEM_Try(__attribute__((unused))
                                               _In_    const LPARAM   lParam,
                                               _Inout_ struct Window *win)
 {
+    WIN32_ASSERT(NULL != win);  // _In_ const bool assertResult
+
     MEASUREITEMSTRUCT *measureItem = (MEASUREITEMSTRUCT *) lParam;
     if (ODT_MENU != measureItem->CtlType)
     {                  
@@ -1558,6 +1568,8 @@ StaticRichEditSubclassProc_WM_DRAWITEM_Try(__attribute__((unused))
                                            _In_    const LPARAM   lParam,
                                            _Inout_ struct Window *win)
 {
+    WIN32_ASSERT(NULL != win);  // _In_ const bool assertResult
+
     const DRAWITEMSTRUCT *drawItem = (DRAWITEMSTRUCT *) lParam;
     if (ODT_MENU != drawItem->CtlType)
     {
@@ -1589,6 +1601,8 @@ StaticRichEditSubclassProc_WM_SETCURSOR_Try(__attribute__((unused))
                                             _In_    const LPARAM   lParam,
                                             _Inout_ struct Window *win)
 {
+    WIN32_ASSERT(NULL != win);  // _In_ const bool assertResult
+
     if (NULL == win->nullableHMenuShowing)
     {
         return false;
@@ -2677,10 +2691,7 @@ StaticWindowProc_WM_CREATE(_In_ const HWND   hWnd,
 
 // TODO: Add tooltip dialog, icon, message to "Ctrl+C to copy message"
 // TODO: Add system menu entry to Copy message\tCtrl+C
-// TODO: Add __FILE__/__LINE__ macros for *any* error reporting.
-// TODO: Use shared lib to draw owner menus from Passport main window
 // TODO: Fix bad error message when fail to parse JSON
-// TODO: Double check your button size algorithm.  Still looks too big!
 }
 
 static void

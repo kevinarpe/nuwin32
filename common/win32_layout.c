@@ -44,7 +44,8 @@ Win32LayoutCalcDefaultButtonSize(_In_  HDC   hDC,
 
     TEXTMETRICW fontMetrics = {0};
     // Ref: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-gettextmetricsw
-    if (0 == GetTextMetricsW(hDC, &fontMetrics))
+    if (0 == GetTextMetricsW(hDC,            // [in]  HDC           hdc
+                             &fontMetrics))  // [out] LPTEXTMETRICW lptm
     {
         Win32LastErrorFPutWSThenAbort(stderr,                                  // _In_ FILE          *stream
                                       L"GetTextMetricsW(hDC, &fontMetrics)");  // _In_ const wchar_t *msg
